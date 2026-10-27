@@ -1,0 +1,787 @@
+{
+ "valores": {
+  "Categoria": "Appliances",
+  "NLeidas": "2 128 605",
+  "NResenas": "1 498",
+  "NProductos": "5",
+  "NEntrenamiento": "1 046",
+  "NPrueba": "452",
+  "NPruebaBinaria": "430",
+  "PorcPositivas": "87,0 %",
+  "NOpiniones": "5 075",
+  "NAspectos": "470",
+  "NSemPos": "48",
+  "NSemNeg": "78",
+  "VarPCA": "0,234",
+  "NEntLogistico": "3 364",
+  "MejorEje": "regresión logística",
+  "MejorConfig": "configuración C",
+  "MejorFMacro": "0,747",
+  "MejorSpearman": "0,640",
+  "FMacroA": "0,722",
+  "FMacroB": "0,768",
+  "FMacroC": "0,747",
+  "CobA": "61,3 %",
+  "CobB": "85,4 %",
+  "HuLiuFMacro": "0,748",
+  "VaderFMacro": "0,789",
+  "TfidfFMacro": "0,897",
+  "TransfFMacro": "no evaluado",
+  "BaseFMacro": "0,619",
+  "NDesacuerdos": "18",
+  "FechaEjecucion": "27/10/2026",
+  "EjeReal": "Regresión logística",
+  "EjProducto": "everydrop by Whirlpool Ice and Water Refrigerator Filter 1, EDR1RXD1, Single-Pack , Purple",
+  "EjAsin": "B00UXG4WR8",
+  "EjId": "P1",
+  "EjCalif": "90.203",
+  "EjPromedio": "4,7",
+  "EjNResenas": "5.896",
+  "EjPrecio": "53,99",
+  "EjEstrellasMuestra": "4,07",
+  "EjSMedia": "0,354",
+  "EjRMedia": "3,71",
+  "EjPosId": "464",
+  "EjPosEstrellas": "5",
+  "EjPosTitulo": "Great product, great value!",
+  "EjPosTexto": "Tastes great! I’m very sensitive to water minerals and this is the best tasting filter I’ve found! Very easy to install and use, plenty of tutorials on YouTube if you’re confused. Best value on Amazon!",
+  "EjPosSA": "1,000",
+  "EjPosSB": "1,000",
+  "EjPosSC": "0,875",
+  "EjPosSumaWV": "7,000",
+  "EjPosSumaW": "7,0",
+  "EjPosN": "4",
+  "EjPosR": "4,75",
+  "EjPosConfig": "C",
+  "EjPosSMejor": "0,875",
+  "EjPosVader": "0,982",
+  "EjPosVaderR": "4,96",
+  "EjNegId": "583",
+  "EjNegEstrellas": "1",
+  "EjNegTitulo": "Awful tasting water and ice",
+  "EjNegTexto": "I just installed this last week and the water and ice taste terrible. I always keep a new one on hand, so my return date is up. Hopefully the company reads this and sends me a replacement!",
+  "EjNegSA": "−0,419",
+  "EjNegSB": "−0,419",
+  "EjNegSC": "−0,336",
+  "EjNegSumaWV": "−1,680",
+  "EjNegSumaW": "4,0",
+  "EjNegN": "3",
+  "EjNegR": "2,33",
+  "EjNegConfig": "C",
+  "EjNegSMejor": "−0,336",
+  "EjNegVader": "−0,126",
+  "EjNegVaderR": "2,75"
+ },
+ "tablas": {
+  "lexico": [
+   [
+    "Centroide, semillas base",
+    "6458",
+    "87,3 %",
+    "0,949"
+   ],
+   [
+    "Centroide, semillas expandidas",
+    "6377",
+    "87,5 %",
+    "0,940"
+   ],
+   [
+    "PCA (SVD), semillas expandidas",
+    "6377",
+    "86,4 %",
+    "0,924"
+   ],
+   [
+    "Regresión logística",
+    "6458",
+    "67,5 %",
+    "0,805"
+   ]
+  ],
+  "ablacion": [
+   [
+    "Centroide, semillas base",
+    "A",
+    "60,4 %",
+    "0,584",
+    "0,308",
+    "0,931",
+    "0,619"
+   ],
+   [
+    "",
+    "B",
+    "78,8 %",
+    "0,597",
+    "0,566",
+    "0,943",
+    "0,755"
+   ],
+   [
+    "",
+    "C",
+    "78,8 %",
+    "0,623",
+    "0,536",
+    "0,941",
+    "0,739"
+   ],
+   [
+    "Centroide, semillas expandidas",
+    "A",
+    "63,3 %",
+    "0,574",
+    "0,239",
+    "0,936",
+    "0,587"
+   ],
+   [
+    "",
+    "B",
+    "86,3 %",
+    "0,588",
+    "0,453",
+    "0,845",
+    "0,649"
+   ],
+   [
+    "",
+    "C",
+    "86,3 %",
+    "0,599",
+    "0,442",
+    "0,945",
+    "0,693"
+   ],
+   [
+    "PCA (SVD), semillas expandidas",
+    "A",
+    "65,3 %",
+    "0,516",
+    "0,209",
+    "0,933",
+    "0,571"
+   ],
+   [
+    "",
+    "B",
+    "87,2 %",
+    "0,569",
+    "0,446",
+    "0,830",
+    "0,638"
+   ],
+   [
+    "",
+    "C",
+    "87,2 %",
+    "0,574",
+    "0,426",
+    "0,839",
+    "0,632"
+   ],
+   [
+    "Regresión logística",
+    "A",
+    "61,3 %",
+    "0,632",
+    "0,500",
+    "0,943",
+    "0,722"
+   ],
+   [
+    "",
+    "B",
+    "85,4 %",
+    "0,639",
+    "0,584",
+    "0,952",
+    "0,768"
+   ],
+   [
+    "",
+    "C",
+    "85,4 %",
+    "0,640",
+    "0,545",
+    "0,948",
+    "0,747"
+   ]
+  ],
+  "ablacion_resaltar": [
+   11
+  ],
+  "comparacion": [
+   [
+    "Léxico de Hu y Liu (conteo)",
+    "léxico",
+    "0,714",
+    "0,446",
+    "0,549",
+    "0,922",
+    "0,973",
+    "0,947",
+    "0,748",
+    "0,631"
+   ],
+   [
+    "VADER",
+    "léxico con reglas",
+    "0,824",
+    "0,500",
+    "0,622",
+    "0,929",
+    "0,984",
+    "0,956",
+    "0,789",
+    "0,622"
+   ],
+   [
+    "TF-IDF + reg. logística",
+    "supervisado",
+    "0,821",
+    "0,821",
+    "0,821",
+    "0,973",
+    "0,973",
+    "0,973",
+    "0,897",
+    "0,642"
+   ],
+   [
+    "Prototipo inicial (centroide base, A)",
+    "eje semántico",
+    "0,545",
+    "0,214",
+    "0,308",
+    "0,892",
+    "0,973",
+    "0,931",
+    "0,619",
+    "0,584"
+   ],
+   [
+    "Propuesto (Regresión logística, C)",
+    "eje semántico",
+    "0,750",
+    "0,429",
+    "0,545",
+    "0,920",
+    "0,979",
+    "0,948",
+    "0,747",
+    "0,640"
+   ]
+  ],
+  "comparacion_resaltar": [
+   4
+  ],
+  "productos": [
+   [
+    "P1",
+    "everydrop by Whirlpool Ice and Water Refrigerator Filter...",
+    "B00UXG4WR8",
+    "90 203",
+    "4,7",
+    "3,93",
+    "0,354",
+    "3,71"
+   ],
+   [
+    "P2",
+    "Linda's Essentials Silicone Stove Gap Covers (2 Pack), He...",
+    "B07WTXWC32",
+    "53 964",
+    "4,3",
+    "4,41",
+    "0,524",
+    "4,05"
+   ],
+   [
+    "P3",
+    "12 Pack Keurig Filter Replacement by K&J - Compatible wit...",
+    "B0B3DB5HTC",
+    "51 830",
+    "4,7",
+    "4,88",
+    "0,583",
+    "4,17"
+   ],
+   [
+    "P4",
+    "GE RPWFE Refrigerator Water Filter | Certified to Reduce...",
+    "B09VTZ54J7",
+    "48 905",
+    "4,7",
+    "3,98",
+    "0,341",
+    "3,68"
+   ],
+   [
+    "P5",
+    "Frigidaire WF3CB Puresource3 Refrigerator Water Filter ,...",
+    "B0045LLC7K",
+    "46 301",
+    "4,7",
+    "4,40",
+    "0,440",
+    "3,88"
+   ]
+  ],
+  "anio": [
+   [
+    "2015",
+    "42",
+    "4,48",
+    "0,454"
+   ],
+   [
+    "2016",
+    "67",
+    "4,30",
+    "0,427"
+   ],
+   [
+    "2017",
+    "111",
+    "4,44",
+    "0,464"
+   ],
+   [
+    "2018",
+    "135",
+    "4,27",
+    "0,449"
+   ],
+   [
+    "2019",
+    "244",
+    "4,50",
+    "0,500"
+   ],
+   [
+    "2020",
+    "270",
+    "4,33",
+    "0,492"
+   ],
+   [
+    "2021",
+    "189",
+    "4,31",
+    "0,413"
+   ],
+   [
+    "2022",
+    "156",
+    "4,03",
+    "0,383"
+   ],
+   [
+    "2023",
+    "48",
+    "3,98",
+    "0,351"
+   ]
+  ],
+  "aspectos": [
+   [
+    "P1",
+    "filter",
+    "98",
+    "24,0 %",
+    "52",
+    "46",
+    "0,20"
+   ],
+   [
+    "P1",
+    "water",
+    "60",
+    "15,0 %",
+    "38",
+    "22",
+    "0,26"
+   ],
+   [
+    "P1",
+    "price",
+    "25",
+    "7,3 %",
+    "23",
+    "2",
+    "0,72"
+   ],
+   [
+    "P2",
+    "gap",
+    "35",
+    "9,4 %",
+    "30",
+    "5",
+    "0,65"
+   ],
+   [
+    "P2",
+    "work",
+    "14",
+    "4,0 %",
+    "13",
+    "1",
+    "0,83"
+   ],
+   [
+    "P2",
+    "stove",
+    "13",
+    "3,0 %",
+    "11",
+    "2",
+    "0,51"
+   ],
+   [
+    "P3",
+    "filter",
+    "76",
+    "16,7 %",
+    "69",
+    "7",
+    "0,73"
+   ],
+   [
+    "P3",
+    "price",
+    "71",
+    "19,3 %",
+    "71",
+    "0",
+    "0,85"
+   ],
+   [
+    "P3",
+    "value",
+    "35",
+    "9,7 %",
+    "35",
+    "0",
+    "0,99"
+   ],
+   [
+    "P4",
+    "filter",
+    "91",
+    "21,3 %",
+    "61",
+    "30",
+    "0,32"
+   ],
+   [
+    "P4",
+    "water",
+    "29",
+    "7,3 %",
+    "24",
+    "5",
+    "0,58"
+   ],
+   [
+    "P4",
+    "price",
+    "24",
+    "6,3 %",
+    "22",
+    "2",
+    "0,70"
+   ],
+   [
+    "P5",
+    "filter",
+    "65",
+    "16,0 %",
+    "41",
+    "24",
+    "0,30"
+   ],
+   [
+    "P5",
+    "water",
+    "48",
+    "13,3 %",
+    "38",
+    "10",
+    "0,52"
+   ],
+   [
+    "P5",
+    "price",
+    "26",
+    "7,0 %",
+    "26",
+    "0",
+    "0,89"
+   ]
+  ],
+  "ejemplos": [
+   [
+    "2",
+    "0,37",
+    "Forget these.",
+    "I used to purchase these when they were [[ASIN:B0049IA8QK Whirlpool W10295370 FILTER1 Refrigerator Water Filter]] ... and they worked okay. They were nothing special,..."
+   ],
+   [
+    "1",
+    "0,34",
+    "Ugly but Works",
+    "These work but they are really wide and ugly. I was looking for something that would fill the gaps but look nice. Their extra wide size makes them clunky and I have to..."
+   ],
+   [
+    "2",
+    "0,57",
+    "Triple checked model number of fridge...",
+    "Had to modify fridge to get it to fit. Has an extra tab that will not allow it to sit flush otherwise. Triple checked model number of fridge and was correct and this w..."
+   ],
+   [
+    "1",
+    "0,39",
+    "It stop working in les than 2 months",
+    "Product stopped working my water flow stopped because it was damaged and I can’t get my money back this things aren’t cheap for it to stop working right away"
+   ],
+   [
+    "2",
+    "0,52",
+    "Not a great filter.",
+    "I have ordered three over the last year and two of the three were not effective in getting rid of the chlorine taste. For $50, I would expect it to be better."
+   ],
+   [
+    "1",
+    "0,40",
+    "Not great for washer/dryer",
+    "Since this is silicone, clothing kinda sticks to it, making it move and become out of place when used between washer/dryer. i was expecting sticky backs to adhere to w..."
+   ]
+  ],
+  "ejemplo_pos": [
+   [
+    "título",
+    "<producto>",
+    "great",
+    "adjetivo",
+    "no",
+    "1,0",
+    "1,000",
+    "1,000",
+    "3,0"
+   ],
+   [
+    "título",
+    "value",
+    "great",
+    "adjetivo",
+    "no",
+    "1,0",
+    "1,000",
+    "1,000",
+    "2,0"
+   ],
+   [
+    "texto",
+    "filter",
+    "good",
+    "adjetivo",
+    "no",
+    "1,0",
+    "1,000",
+    "1,000",
+    "1,0"
+   ],
+   [
+    "texto",
+    "value",
+    "good",
+    "adjetivo",
+    "no",
+    "1,0",
+    "1,000",
+    "1,000",
+    "1,0"
+   ]
+  ],
+  "ejemplo_neg": [
+   [
+    "título",
+    "water",
+    "awful",
+    "adjetivo",
+    "no",
+    "1,0",
+    "−0,421",
+    "−0,421",
+    "2,0"
+   ],
+   [
+    "texto",
+    "week",
+    "last",
+    "adjetivo",
+    "no",
+    "1,0",
+    "−0,388",
+    "−0,388",
+    "1,0"
+   ],
+   [
+    "texto",
+    "taste",
+    "terrible",
+    "adjetivo",
+    "no",
+    "1,0",
+    "−0,449",
+    "−0,449",
+    "1,0"
+   ]
+  ],
+  "bd_opiniones": [
+   [
+    "349",
+    "583",
+    "titulo",
+    "water",
+    "awful",
+    "adjetivo",
+    "0",
+    "1,0"
+   ],
+   [
+    "2563",
+    "583",
+    "texto",
+    "week",
+    "last",
+    "adjetivo",
+    "0",
+    "1,0"
+   ],
+   [
+    "2564",
+    "583",
+    "texto",
+    "taste",
+    "terrible",
+    "adjetivo",
+    "0",
+    "1,0"
+   ]
+  ],
+  "bd_polaridades": [
+   [
+    "awful",
+    "logistico",
+    "−0,421"
+   ],
+   [
+    "last",
+    "logistico",
+    "−0,388"
+   ],
+   [
+    "terrible",
+    "logistico",
+    "−0,449"
+   ]
+  ],
+  "bd_puntuaciones": [
+   [
+    "583",
+    "logistico|A",
+    "−0,419",
+    "3"
+   ],
+   [
+    "583",
+    "logistico|B",
+    "−0,419",
+    "3"
+   ],
+   [
+    "583",
+    "logistico|C",
+    "−0,336",
+    "3"
+   ],
+   [
+    "583",
+    "vader",
+    "−0,126",
+    "--"
+   ]
+  ]
+ },
+ "figuras": {
+  "cajas": "resultados/fig_cajas.svg",
+  "productos": "resultados/fig_productos.svg",
+  "comparacion": "resultados/fig_comparacion.svg"
+ },
+ "vader_palabras": {
+  "pos": [
+   [
+    "great",
+    "3,1"
+   ],
+   [
+    "great",
+    "3,1"
+   ],
+   [
+    "value",
+    "1,4"
+   ],
+   [
+    "great",
+    "3,1"
+   ],
+   [
+    "best",
+    "3,2"
+   ],
+   [
+    "easy",
+    "1,9"
+   ],
+   [
+    "confused",
+    "−1,3"
+   ],
+   [
+    "best",
+    "3,2"
+   ],
+   [
+    "value",
+    "1,4"
+   ],
+   [
+    "amazon",
+    "0,7"
+   ]
+  ],
+  "neg": [
+   [
+    "awful",
+    "−2,0"
+   ],
+   [
+    "terrible",
+    "−2,1"
+   ],
+   [
+    "hand",
+    "2,2"
+   ],
+   [
+    "hopefully",
+    "1,7"
+   ]
+  ]
+ }
+}

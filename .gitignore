@@ -1,0 +1,5 @@
+# Generados al ejecutar el cuaderno
+datos/
+*.db
+.ipynb_checkpoints/
+__pycache__/
