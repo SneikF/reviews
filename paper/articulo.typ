@@ -1,83 +1,42 @@
 // =====================================================================
-// SentiData — prototipo inicial
-// Los números, tablas y figuras de resultados se leen de resultados/resultados.json,
-// que escribe el cuaderno notebooks/02_sentimiento_aspectos.ipynb.
+// SentiData — artículo principal
+// Documento autocontenido (no lee resultados/resultados.json): las cifras de resultados
+// se calcularon sobre datos/resenas.db con el método "centroide_base|B" del cuaderno
+// (semillas base, adjetivos + verbos + adverbios, promedio simple).
+// Versión anterior, más detallada: articulo_detallado.typ
 // Compilar:  typst compile articulo.typ
 // =====================================================================
 
-#let mostrar_notas = true   // cambiar a false en la versión final
-
-// ---------------------------------------------------------------- formato
 #set document(title: "SentiData: Transformando reseñas en métricas", author: (
   "Juan David Güiza Niño", "Juan Sebastián Ochoa Cicua",
   "Deivy Alejandro Patarroyo Ramos", "Esneider Fabián Sierra Alba"))
 #set page(paper: "a4", margin: (x: 2.4cm, top: 2.2cm, bottom: 2.4cm), numbering: "1")
 #set text(font: "New Computer Modern", size: 11pt, lang: "es")
 #set par(justify: true, leading: 0.62em)
-#set heading(numbering: none)
-#show heading.where(level: 1): it => block(above: 1.3em, below: 0.7em, text(size: 15pt, weight: "bold", it.body))
-#show heading.where(level: 2): it => block(above: 1.0em, below: 0.6em, text(size: 12.5pt, weight: "bold", it.body))
+#set heading(numbering: "1.1")
+#show heading.where(level: 1): it => block(above: 1.3em, below: 0.7em, text(size: 15pt, weight: "bold", it))
+#show heading.where(level: 2): it => block(above: 1.0em, below: 0.6em, text(size: 12.5pt, weight: "bold", it))
 #set list(indent: 0.4em)
 #set enum(indent: 0.4em)
 #show raw.where(block: false): set text(size: 9.5pt)
 #show raw.where(block: true): set text(size: 8.5pt)
 #show raw.where(block: true): it => block(fill: luma(246), inset: 7pt, radius: 2pt, width: 100%, it)
-#show figure.where(kind: image): set figure(supplement: [Figura])
 #show figure.where(kind: table): set figure(supplement: [Tabla])
 #show figure.where(kind: table): set figure.caption(position: top)
 #show figure.caption: set text(size: 9.5pt)
 #set table(stroke: none)
 
-// ---------------------------------------------------------------- resultados del cuaderno
-#let R = json("resultados/resultados.json")
-#let pend = text(fill: rgb("#a01010"))[\[pendiente\]]
-#let dato(clave) = {
-  let x = R.at("valores", default: (:)).at(clave, default: none)
-  if x == none { pend } else { x }
-}
-#let tabla(clave, encabezado, columnas: auto, alinear: auto, cursiva: ()) = {
-  let tablas = R.at("tablas", default: (:))
-  let filas = tablas.at(clave, default: ())
-  let resaltar = tablas.at(clave + "_resaltar", default: ())
-  let n = encabezado.len()
-  let celdas = if filas.len() == 0 {
-    (table.cell(colspan: n, align: center, pend),)
-  } else {
-    filas.enumerate().map(((i, fila)) => fila.enumerate().map(((j, c)) => {
-      let t = [#c]
-      if j in cursiva { t = emph(t) }
-      if i in resaltar { t = strong(t) }
-      t
-    })).flatten()
-  }
-  let cols = if columnas == auto { n } else { columnas }
-  table(
-    columns: cols,
-    align: alinear,
-    inset: (x: 5pt, y: 3.2pt),
-    table.hline(stroke: 0.8pt),
-    table.header(..encabezado.map(h => strong(h))),
-    table.hline(stroke: 0.5pt),
-    ..celdas,
-    table.hline(stroke: 0.8pt),
-  )
-}
-#let figura_res(clave, ancho) = {
-  let ruta = R.at("figuras", default: (:)).at(clave, default: none)
-  if ruta == none {
-    rect(width: 75%, height: 2.6cm, stroke: 0.5pt + gray)[#align(center + horizon, pend)]
-  } else {
-    image(ruta, width: ancho)
-  }
-}
-#let vader_palabras(clave) = {
-  let ps = R.at("vader_palabras", default: (:)).at(clave, default: none)
-  if ps == none { pend } else if ps.len() == 0 { [ninguna] } else {
-    ps.map(((w, s)) => [#emph(w) (#s)]).join([, ])
-  }
-}
+// tabla con líneas horizontales al estilo del documento
+#let tabla(columnas, alinear, encabezado, ..celdas) = table(
+  columns: columnas, align: alinear, inset: (x: 5pt, y: 3.2pt),
+  table.hline(stroke: 0.8pt),
+  table.header(..encabezado.map(h => strong(h))),
+  table.hline(stroke: 0.5pt),
+  ..celdas,
+  table.hline(stroke: 0.8pt),
+)
 
-// ---------------------------------------------------------------- recuadros
+// recuadro del ejemplo que acompaña a cada paso
 #let ejemplo(titulo, cuerpo) = block(
   fill: rgb("#eef3fa"), stroke: (left: 2pt + rgb("#1f4e79")), inset: 9pt, radius: 2pt,
   width: 100%, breakable: true)[
@@ -85,18 +44,16 @@
   #set text(size: 10pt)
   #cuerpo
 ]
-#let espera = [*Qué se espera.* ]
-#let nota(cuerpo) = if mostrar_notas {
-  block(fill: rgb("#fdf0f0"), stroke: 0.5pt + rgb("#a01010"), inset: 7pt, radius: 2pt, width: 100%)[
-    #set text(size: 9.5pt)
-    *Nota para el grupo:* #cuerpo
-  ]
-}
+// aclaración breve, separada del texto principal
+#let nota(cuerpo) = block(fill: luma(246), stroke: (left: 1.5pt + luma(150)), inset: 7pt, radius: 2pt, width: 100%)[
+  #set text(size: 9.5pt)
+  *Nota.* #cuerpo
+]
 #let cit(..n) = "[" + n.pos().map(str).join(", ") + "]"
-#let notas(s) = text(size: 9pt, fill: luma(90))[(Notas #s)]
+#let prod = raw("<producto>")
 
 // =====================================================================
-// Encabezado (estilo SentiData)
+// Encabezado
 // =====================================================================
 #grid(
   columns: (1fr, 1fr),
@@ -113,7 +70,7 @@
 #v(0.8em)
 #text(size: 17pt, weight: "bold")[SentiData: Transformando reseñas en métricas.]
 #v(-0.4em)
-#text(size: 12pt)[Prototipo inicial: sentimiento por aspectos con ejes semánticos]
+#text(size: 12pt)[Sentimiento por aspectos a partir del centro de cada oración]
 #v(-0.2em)
 #line(length: 100%, stroke: 0.9pt)
 #v(0.3em)
@@ -129,343 +86,383 @@ Esneider Fabián Sierra Alba
 #v(0.4em)
 #block(fill: luma(244), stroke: 0.5pt + luma(170), inset: 8pt, radius: 2pt, width: 100%)[
   #set text(size: 10pt)
-  *Prototipo inicial.* Este documento presenta la primera versión del prototipo del proyecto: la base de datos, el modelo y la forma de evaluarlo. Los resultados son preliminares y se refinarán en las siguientes entregas. Las cifras, tablas y gráficas se generan al ejecutar el cuaderno `02_sentimiento_aspectos.ipynb` (resultados del #dato("FechaEjecucion")); las referencias del tipo #notas("3.5") remiten a las notas de clase del curso #cit(11).
+  *Resumen.* Una reseña de Amazon combina unas estrellas con un texto. Las estrellas dicen _cuánto_ le gustó el producto al cliente, pero no _qué_ le gustó. Proponemos descomponer el texto en oraciones, encontrar en cada una el *centro* (aquello de lo que se habla) y las palabras de opinión conectadas a él, y darle a cada palabra un valor entre $-1$ y $1$. Con esos valores se obtienen medidas por opinión, por reseña, por aspecto y por producto, que se guardan en una base de datos y se consultan con SQL. Sobre 1 498 reseñas de 5 productos, la medida de la reseña crece con las estrellas y acierta el signo en el 94 % de las reseñas positivas, pero sólo en el 52 % de las negativas.
 ]
 
 // =====================================================================
-= Descripción del Problema
+= Introducción
 
-Las plataformas de comercio electrónico generan grandes volúmenes de reseñas que combinan una calificación de 1 a 5 estrellas con texto libre. Ambas fuentes no siempre coinciden: un cliente puede dar cinco estrellas y quejarse en el texto, o viceversa. Además, las estrellas no dicen _qué_ le gustó o le disgustó al cliente, y un producto popular tiene decenas de miles de reseñas que nadie puede leer #cit(5).
+Las plataformas de comercio electrónico acumulan miles de reseñas por producto. Nadie puede leerlas todas, y las estrellas no dicen si el cliente se queja del precio, del sabor del agua o de la instalación. Hu y Liu #cit(1) propusieron resumir las reseñas por _características_ del producto: encontrar de qué se habla y si se habla bien o mal. Turney #cit(2) propuso medir lo positiva que es una palabra comparándola con palabras de significado conocido, como _excellent_ y _poor_.
 
-Nuestra idea es que *una oración tiene un centro ---el objeto del que se habla--- y palabras conectadas a él que expresan una opinión*. En "_the water and ice taste terrible_" el centro es _water_ y la opinión _terrible_. Es una versión de las ideas de Hu y Liu #cit(5), que resumen reseñas por características del producto, y de Turney #cit(13), que mide la orientación de una palabra comparándola con _excellent_ y _poor_. Si medimos cuán positiva es cada palabra de opinión, podemos resumir cada reseña en una cifra $S in [-1, 1]$, y también cada aspecto y cada producto, guardarlas en una base de datos y consultarlas con SQL.
+Nuestro modelo combina las dos ideas. *Cada oración tiene un centro ---el objeto del que se habla--- y palabras conectadas a él que expresan una opinión.* Si sabemos cuán positiva es cada una de esas palabras, podemos resumir cada reseña, cada aspecto y cada producto en una cifra.
 
-*Producto de ejemplo.* A lo largo del documento seguimos un producto real: el filtro de agua y hielo para nevera _everydrop by Whirlpool Ice and Water Refrigerator Filter 1_ (modelo EDR1RXD1, ASIN `B00UXG4WR8`), con 90 203 calificaciones y un promedio de 4,7 estrellas en Amazon, y dos de sus reseñas (@tab-ejemplo).
+Para explicar cada paso usamos siempre la misma reseña de un filtro de agua para nevera. La escribimos nosotros, del mismo estilo que las del conjunto de datos, para que cada regla aparezca una vez y se vea con claridad. Los valores numéricos son los que asigna el modelo; la función `explicar_resena` del cuaderno reproduce el desglose completo de cualquier reseña.
+
+#ejemplo[la reseña][
+  *Título:* _Great taste, poor quality_ \
+  *Texto:* _I bought this filter for my fridge. The installation was very easy and it works perfectly. The water is clean and fresh. However, it is not durable._
+]
+
+// =====================================================================
+= Datos: cómo se obtienen
+
+Usamos *Amazon Reviews 2023* #cit(3), un conjunto de datos público del McAuley Lab (#link("https://amazon-reviews-2023.github.io/")[amazon-reviews-2023.github.io]) con 571 millones de reseñas en 33 categorías. Cada categoría tiene dos archivos comprimidos en formato JSON Lines (un registro por línea):
+- `Appliances.jsonl.gz`: las reseñas, con estrellas, título, texto, código del producto (`parent_asin`), usuario y fecha;
+- `meta_Appliances.jsonl.gz`: los productos, con nombre, tienda, precio, calificación promedio y número total de calificaciones.
+
+*Todo esto lo hace el cuaderno* `notebooks/02_sentimiento_aspectos.ipynb` en su sección 3. Los archivos se leen directamente desde el servidor del McAuley Lab, línea por línea y sin guardarlos completos; si ese servidor falla, se usa la copia de Hugging Face. Si ya se descargaron a mano, basta con poner sus rutas en las variables `RESENAS_LOCAL` y `META_LOCAL`. La selección tiene tres pasos:
++ De los metadatos se toman los 25 productos de la categoría _Appliances_ con más calificaciones (todos con al menos 10 000).
++ Se recorren una vez las 2 128 605 reseñas de la categoría. Para cada uno de esos productos se cuentan sus reseñas escritas y se guarda una muestra al azar de 300.
++ Se eligen los 5 productos más calificados que tienen al menos 300 reseñas escritas (@tab-productos).
+
+El resultado se guarda en la carpeta `datos/` (`candidatos_Appliances.csv` y `muestra_Appliances.csv.gz`), de modo que las siguientes ejecuciones no vuelven a descargar nada. Quedan 1 498 reseñas, de las cuales un 30 % se reserva para la evaluación.
 
 #figure(kind: table,
-  table(
-    columns: (auto, auto, 1fr),
-    align: (center, center, left),
-    inset: (x: 5pt, y: 3.5pt),
-    table.hline(stroke: 0.8pt),
-    table.header([*Estrellas*], [*Fecha*], [*Título y texto*]),
-    table.hline(stroke: 0.5pt),
-    [5], [17/01/2021], [*Great product, great value!* _Tastes great! I'm very sensitive to water minerals and this is the best tasting filter I've found! Very easy to install and use, plenty of tutorials on YouTube if you're confused. Best value on Amazon!_],
-    [1], [16/12/2022], [*Awful tasting water and ice.* _I just installed this last week and the water and ice taste terrible. I always keep a new one on hand, so my return date is up. Hopefully the company reads this and sends me a replacement!_],
-    table.hline(stroke: 0.8pt),
+  tabla((auto, 1fr, auto, auto), (left, left, right, right),
+    ([Id], [Producto], [Calificaciones], [Promedio]),
+    [P1], [Filtro de agua everydrop by Whirlpool (EDR1RXD1)], [90 203], [4,7],
+    [P2], [Cubiertas de silicona para el espacio entre estufa y mesón, Linda's Essentials], [53 964], [4,3],
+    [P3], [Filtros de repuesto para cafetera Keurig, K&J (12 unidades)], [51 830], [4,7],
+    [P4], [Filtro de agua para nevera GE RPWFE], [48 905], [4,7],
+    [P5], [Filtro de agua para nevera Frigidaire WF3CB], [46 301], [4,7],
   ),
-  caption: [Las dos reseñas del ejemplo (texto original).],
-) <tab-ejemplo>
-
-// =====================================================================
-= Objetivos
-
-== Objetivo General
-Diseñar e implementar un sistema que asigne a cada reseña de un producto una cifra que resuma su sentimiento, integrando una base de datos relacional con técnicas de minería de texto, de modo que el sentimiento pueda analizarse por producto, por aspecto y frente a las estrellas mediante consultas SQL.
-
-== Objetivos Específicos
-- Diseñar un modelo de base de datos relacional normalizado que almacene productos, reseñas, opiniones y los resultados del análisis.
-- Implementar un proceso de extracción, transformación y carga que pueble la base de datos a partir de Amazon Reviews 2023.
-- Medir la polaridad de las palabras de opinión con similaridad coseno y comparar tres formas de construir el eje positivo--negativo (centroides, componentes principales y regresión logística).
-- Comparar el modelo con métodos basados en léxico (Hu y Liu, VADER) y en aprendizaje automático (TF-IDF, DistilBERT) mediante precisión, exhaustividad y F1.
-- Cruzar el sentimiento con productos, aspectos, estrellas y fecha mediante consultas SQL, y presentar los hallazgos con tablas y gráficas.
-
-// =====================================================================
-= Datos
-
-Usamos Amazon Reviews 2023 #cit(4), publicado por el McAuley Lab: 571 millones de reseñas en 33 categorías. Cada reseña tiene estrellas, título, texto, código del producto (`parent_asin`), usuario, fecha, compra verificada y votos de utilidad; un archivo de metadatos describe cada producto, incluido su número total de calificaciones (`rating_number`).
-
-*Selección de productos.* Buscamos productos con muchas calificaciones y con suficientes reseñas escritas. En la categoría #dato("Categoria") (electrodomésticos y repuestos):
-+ Se leen los metadatos de toda la categoría y se toman como candidatos los 25 productos con más calificaciones, todos con al menos 10 000.
-+ Se recorren las #dato("NLeidas") reseñas de la categoría. Para cada candidato se cuentan sus reseñas escritas y se toma una muestra aleatoria de 300 con el _muestreo de reservorio_: la reseña número $k$ de un producto entra en la muestra con probabilidad $300 \/ k$, reemplazando a una elegida al azar, de modo que al final todas tuvieron la misma probabilidad de quedar.
-+ Se eligen los #dato("NProductos") candidatos más calificados con al menos 300 reseñas escritas (@tab-productos).
-
-*¿Por qué 1 500 reseñas (300 por producto)?*
-- *Promedio por producto.* El promedio de $S$ con $n$ reseñas tiene un margen de error aproximado de $plus.minus 2 sigma \/ sqrt(n)$ #notas("6.2"). Con $sigma approx "0,6"$, el margen es $plus.minus "0,12"$ con 100 reseñas y $plus.minus "0,07"$ con 300.
-- *Reseñas negativas.* Sólo cerca del 10 % de las reseñas tiene 1--2 estrellas. Con 1 500 reseñas y 30 % de prueba quedan unas 45 negativas para evaluar; con 500 quedarían unas 15, y un solo error movería el resultado 7 puntos.
-- *Modelos que se entrenan.* El eje logístico y el clasificador TF-IDF aprenden del 70 % restante y necesitan ejemplos de quejas.
-
-Las #dato("NResenas") reseñas se dividen al azar, de forma estratificada por estrellas, en entrenamiento (#dato("NEntrenamiento")) y prueba (#dato("NPrueba")).
-
-#figure(kind: table,
-  tabla("productos", ([Id], [Producto], [ASIN], [Calif.], [Prom.], [Estrellas], [$overline(S)$], [$hat(r)$]),
-    columnas: (auto, 1fr, auto, auto, auto, auto, auto, auto),
-    alinear: (left, left, left, right, right, right, right, right)),
-  caption: [Productos analizados. Calificaciones y promedio: Amazon. Las demás columnas se calculan sobre la muestra de 300 reseñas; $hat(r) = 3 + 2 overline(S)$.],
+  caption: [Productos analizados (calificaciones y promedio en Amazon).],
 ) <tab-productos>
 
 // =====================================================================
-= Base de Datos
+= Oraciones y centros
 
-Siguiendo la notación de las notas #notas("3.1"), los esquemas de relación son (clave primaria en primer lugar):
-- `Productos(parent_asin, id_corto, titulo, tienda, precio, calificacion_promedio, n_calificaciones)`
-- `Resenas(resena_id, parent_asin, user_id, estrellas, titulo, texto, marca_tiempo, compra_verificada, votos_utiles, particion)`
-- `Opiniones(opinion_id, resena_id, fuente, oracion, aspecto, palabra, tipo, negada, intensidad)`
-- `Ejes(eje, descripcion, n_pos, n_neg)` y `Polaridades((palabra, eje), polaridad)`
-- `Metodos(metodo, familia, descripcion)` y `Puntuaciones((resena_id, metodo), puntuacion, n_opiniones)`
+== De un párrafo a oraciones
+El título y el texto se procesan por separado, porque el título es una unidad propia. Primero se uniformizan los apóstrofos (_I’m_ → _I'm_) para que se reconozcan las contracciones. Luego el analizador sintáctico de la librería spaCy (modelo `en_core_web_lg`) lee el texto completo y hace tres cosas con cada palabra:
+- la reconoce como sustantivo, adjetivo, verbo, adverbio, pronombre...;
+- obtiene su forma base o *lema* (_works_ → _work_, _best_ → _good_);
+- la conecta con la palabra de la que depende, con una etiqueta que dice qué papel cumple.
 
-`Resenas.parent_asin`, `Opiniones.resena_id`, `Polaridades.eje`, `Puntuaciones.resena_id` y `Puntuaciones.metodo` son claves foráneas.
+Estas conexiones forman un *árbol*: en cada oración hay una palabra principal, normalmente el verbo, de la que dependen todas las demás. Por eso la división en oraciones sale del mismo análisis: una oración termina donde termina su árbol. El punto ayuda, pero no basta (_Mr. Smith_ no corta la oración, y una reseña sin puntos sí puede tener varias).
 
-*¿Por qué la polaridad tiene su propia relación?* Si la guardáramos junto a cada opinión, en una relación `R(opinion_id, resena_id, aspecto, palabra, tipo, negada, intensidad, eje, polaridad)`, tendríamos las dependencias funcionales #notas("3.5.1.4")
-$ F = lr(\{ "opinion_id" -> "resena_id aspecto palabra tipo negada intensidad", quad "palabra eje" -> "polaridad" \}). $
-Con el algoritmo de clausura #notas("3.5.1.9"), para $alpha = \{"opinion_id", "eje"\}$: la primera dependencia agrega `resena_id`, `aspecto`, `palabra`, `tipo`, `negada` e `intensidad`; como ahora $\{"palabra", "eje"\} subset.eq alpha^+$, la segunda agrega polaridad. Así $alpha^+$ contiene todos los atributos y $alpha$ es clave. En cambio $\{"palabra", "eje"\}^+ = \{"palabra", "eje", "polaridad"\}$ no es superclave, de modo que $"palabra eje" -> "polaridad"$ viola la forma normal de Boyce--Codd, y también la tercera forma normal, porque polaridad no forma parte de ninguna clave. En la práctica, la polaridad de _great_ se repetiría en cada una de sus cientos de apariciones. Por eso se descompone en `Opiniones` y `Polaridades`.
+#ejemplo[la reseña dividida en oraciones][
+  El texto tiene cuatro oraciones; con el título son cinco unidades:
+  #align(center, tabla((auto, 1fr), (center, left), ([Unidad], [Texto]),
+    [T], [_Great taste, poor quality_],
+    [1], [_I bought this filter for my fridge._],
+    [2], [_The installation was very easy and it works perfectly._],
+    [3], [_The water is clean and fresh._],
+    [4], [_However, it is not durable._],
+  ))
+]
 
-*Consultas en álgebra relacional.* Las consultas combinan selección, proyección y join #notas("3.2"). Las opiniones de la reseña $k$ con su polaridad en el eje $e$ son
-$ Pi_("aspecto, palabra, polaridad") (sigma_("resena_id" = k ∧ "eje" = e) ("Opiniones" ⋈ "Polaridades")), $
-donde el join natural une por el atributo común `palabra`. La puntuación de cada reseña promedia esas filas por `resena_id` (`GROUP BY` en SQL; ver el anexo).
+== El árbol de una oración
+Sólo necesitamos unas pocas etiquetas del árbol:
 
-#ejemplo[la reseña de 1 estrella en la base de datos][
-  La reseña _Awful tasting water and ice_ es la tupla con `resena_id` = #dato("EjNegId") en `Resenas`. Sus opiniones en `Opiniones`:
-  #align(center, tabla("bd_opiniones", ([`opinion_id`], [`resena_id`], [`fuente`], [`aspecto`], [`palabra`], [`tipo`], [`negada`], [`intensidad`]),
-    alinear: (right, right, left, left, left, left, right, right), cursiva: (4,)))
-  Sus palabras en `Polaridades` (eje #dato("EjeReal")):
-  #align(center, tabla("bd_polaridades", ([`palabra`], [`eje`], [`polaridad`]), alinear: (left, left, right), cursiva: (0,)))
-  Y una tupla en `Puntuaciones` por cada método:
-  #align(center, tabla("bd_puntuaciones", ([`resena_id`], [`metodo`], [`puntuacion`], [`n_opiniones`]), alinear: (right, left, right, right)))
+#figure(kind: table,
+  tabla((auto, 1fr, auto), (left, left, left),
+    ([Etiqueta], [Significado], [Ejemplo]),
+    [`nsubj`], [sujeto del verbo], [_installation_ #sym.arrow _was_],
+    [`amod`], [adjetivo pegado a un sustantivo], [_great_ #sym.arrow _taste_],
+    [`acomp`], [adjetivo que completa al verbo], [_easy_ #sym.arrow _was_],
+    [`conj`], [palabra coordinada con _and_], [_fresh_ #sym.arrow _clean_],
+    [`advmod`], [adverbio que modifica a otra palabra], [_very_ #sym.arrow _easy_; _perfectly_ #sym.arrow _works_],
+    [`neg`], [negación], [_not_ #sym.arrow _is_],
+  ),
+  caption: [Etiquetas del árbol que usa el modelo. La flecha va de la palabra a la palabra de la que depende.],
+) <tab-etiquetas>
+
+#ejemplo[el árbol de la oración 2 (primera parte)][
+  _The installation was very easy_:
+  #align(center, tabla((auto, auto, auto, auto), (left, left, left, left),
+    ([Palabra], [Clase], [Depende de], [Etiqueta]),
+    [_The_], [determinante], [_installation_], [`det`],
+    [_installation_], [sustantivo], [_was_], [`nsubj`],
+    [_was_], [verbo], [---], [raíz],
+    [_very_], [adverbio], [_easy_], [`advmod`],
+    [_easy_], [adjetivo], [_was_], [`acomp`],
+  ))
+  La raíz es _was_. Del verbo cuelgan el sujeto _installation_ y el adjetivo _easy_, y de _easy_ cuelga _very_.
+]
+
+== Qué es el centro
+*El centro de una opinión es el sustantivo del que habla esa opinión*, es decir, el aspecto del producto que se está evaluando. En el árbol se encuentra así:
+- si el adjetivo está pegado a un sustantivo (`amod`), el centro es ese sustantivo: _great taste_ #sym.arrow _taste_;
+- si el adjetivo completa a un verbo (`acomp`), el centro es el sujeto de ese verbo: _the installation was easy_ #sym.arrow _installation_;
+- si la opinión es un verbo o un adverbio, el centro es el sujeto del verbo: _it works perfectly_ #sym.arrow _it_.
+
+Dos casos especiales: los pronombres que se refieren al producto (_it, this, they_...) y los sustantivos genéricos (_product, item_...) se registran como el centro #prod, el producto completo; los pronombres que se refieren a personas (_I, you, we_) no son centros, porque lo que se diga de ellos no es una opinión sobre el producto (_I'm very happy_ habla del cliente). El centro se guarda con su lema: _filters_ y _filter_ son el mismo aspecto.
+
+#ejemplo[los centros de la reseña][
+  - T: _taste_ (de _great_) y _quality_ (de _poor_).
+  - 1: ninguno. _I_ es la persona y _bought_ no expresa opinión.
+  - 2: _installation_ (de _easy_) y #prod (de _works_ y _perfectly_, porque el sujeto es _it_).
+  - 3: _water_ (de _clean_ y _fresh_).
+  - 4: #prod (de _durable_, sujeto _it_).
 ]
 
 // =====================================================================
-= Modelo
+= Palabras de opinión y negación
 
-#figure(kind: image, image("figuras/flujo.svg", width: 100%), caption: [Flujo del modelo.]) <fig-flujo>
-
-== Paso 1: centros y palabras de opinión
-Cada título y cada texto se procesan con el analizador sintáctico de spaCy #cit(3) (modelo `en_core_web_lg`), que convierte cada oración en un árbol: cada palabra apunta a la palabra de la que depende, con una etiqueta (sujeto, modificador, negación...). Con el árbol aplicamos tres patrones (@tab-patrones). Los pronombres que se refieren al producto (_it, this, they_) y los sustantivos genéricos (_product, item, unit_) se registran como el aspecto `<producto>`; los que se refieren a la persona (_I, you, we_) no son aspectos. Se usan los lemas: _best_ se evalúa como _good_.
+== Cómo se asocian al centro
+El modelo recorre cada palabra de la oración y la registra como opinión cuando cumple una de las reglas de la @tab-reglas. Hay tres tipos de palabras de opinión:
 
 #figure(kind: table,
-  table(
-    columns: 4, align: left, inset: (x: 5pt, y: 3pt),
-    table.hline(stroke: 0.8pt),
-    table.header([*Tipo*], [*Relación*], [*Ejemplo*], [*Centro*]),
-    table.hline(stroke: 0.5pt),
-    [Adjetivo], [`amod`], [_*great* value_], [_value_],
-    [], [`nsubj` + `acomp`], [_the water and ice taste *terrible*_], [_water_],
-    [], [`conj`], [_easy and *quick*_], [el del primer adjetivo],
-    [Verbo], [`dobj` / `nsubj`], [_the company *reads* this_], [`<producto>` (objeto _this_)],
-    [Adverbio], [`advmod` de un verbo], [_it works *perfectly*_], [sujeto del verbo],
-    table.hline(stroke: 0.8pt),
+  tabla((auto, 1fr, auto), (left, left, left),
+    ([Tipo], [Regla], [En la reseña]),
+    [Adjetivo], [`amod`: el centro es el sustantivo], [_*Great* taste_, _*poor* quality_],
+    [], [`acomp`: el centro es el sujeto del verbo], [_The installation was very *easy*_],
+    [], [`conj`: hereda el centro del primer adjetivo], [_clean and *fresh*_ #sym.arrow _water_],
+    [Verbo], [verbo de opinión; el centro es su objeto o su sujeto], [_it *works*_],
+    [Adverbio], [adverbio de modo (en _-ly_) de un verbo; el centro es el sujeto], [_works *perfectly*_],
   ),
-  caption: [Patrones que conectan una palabra de opinión con su centro.],
-) <tab-patrones>
+  caption: [Reglas que conectan una palabra de opinión con su centro.],
+) <tab-reglas>
 
-#figure(kind: image, image("figuras/arbol.svg", width: 92%),
-  caption: [Árbol de dependencias (esquema) de una oración de la reseña de 1 estrella. _terrible_ cuelga del verbo _taste_ (`acomp`) y el sujeto de _taste_ es el centro, _water_. El segundo sujeto, _ice_, está unido a _water_ por `conj` y no se registra: es una limitación de las reglas.],
-) <fig-arbol>
+No todo verbo ni todo adverbio expresa una opinión: _bought_, _install_ o _use_ describen acciones, y _only_ o _finally_ no califican nada. Por eso hay listas de verbos y adverbios que se descartan (@sec-colecciones).
 
-#ejemplo[qué se extrae de las dos reseñas][
-  @tab-ejpos y @tab-ejneg muestran los pares que encuentra el analizador. En la reseña de 5 estrellas se esperan _great_ sobre el producto (título _Great product_), _great_ y _best_ sobre _value_; _I'm very sensitive_ y _you're confused_ tienen como sujeto a la persona y no se cuentan. En la de 1 estrella se esperan _awful_ y _terrible_ sobre el agua, y varios verbos (_install, keep, read, send_).
+== Negación
+Una palabra está *negada* si de ella, o del verbo del que depende, cuelga una negación (_not, n't, never, no, hardly_). En _it is not durable_, _not_ no cuelga de _durable_ sino del verbo _is_; como _durable_ también depende de _is_, la regla la encuentra. Una palabra negada cambia de signo: _durable_ es positiva, _not durable_ es negativa.
 
-  #espera Los verbos de la reseña negativa no expresan opinión; su polaridad será cercana a cero y el umbral $tau$ los descartará. Tampoco se captura _Very easy to install_, que no tiene sujeto.
+#ejemplo[las opiniones de la reseña][
+  Las reglas encuentran ocho opiniones (la última columna se explica en la @sec-intensidad):
+  #align(center, tabla((auto, auto, auto, auto, auto, auto), (center, left, left, left, center, right),
+    ([Unidad], [Centro], [Palabra], [Tipo], [Negada], [$m$]),
+    [T], [_taste_], [_great_], [adjetivo], [no], [1],
+    [T], [_quality_], [_poor_], [adjetivo], [no], [1],
+    [2], [_installation_], [_easy_], [adjetivo], [no], [1,5],
+    [2], prod, [_work_], [verbo], [no], [1],
+    [2], prod, [_perfectly_], [adverbio], [no], [1],
+    [3], [_water_], [_clean_], [adjetivo], [no], [1],
+    [3], [_water_], [_fresh_], [adjetivo], [no], [1],
+    [4], prod, [_durable_], [adjetivo], [sí], [1],
+  ))
+  La oración 1 no aporta ninguna. _However_ (oración 4) tampoco: depende del verbo _is_, que no expresa opinión.
 ]
 
-== Paso 2: semillas
-Partimos de diez semillas positivas y diez negativas genéricas, $P_0$ (_good, great, excellent_, ...) y $N_0$ (_bad, terrible, poor_, ...), más diez palabras de cada signo propias del dominio (_sturdy, quiet, reliable_ / _leaky, noisy, flimsy_). Como Hu y Liu #cit(5), ampliamos las listas con WordNet #cit(8): un sinónimo hereda la orientación y un antónimo la invierte (_unreliable_, antónimo de _reliable_, entra en la lista negativa). Sólo se usan los dos sentidos más frecuentes de cada adjetivo y se descarta una palabra nueva si el eje base no le asigna el signo esperado. Las listas finales tienen #dato("NSemPos") palabras positivas y #dato("NSemNeg") negativas.
+// =====================================================================
+= Intensidad <sec-intensidad>
 
-== Paso 3: el eje de polaridad
-Cada palabra $a$ tiene un vector en $RR^300$ #cit(7). La *similaridad coseno* entre dos palabras es
+Las palabras como _very_ o _slightly_ no expresan una opinión por sí mismas, pero cambian su fuerza: _very easy_ es más que _easy_ y _slightly noisy_ es menos que _noisy_. Si una palabra de opinión tiene colgando (`advmod`) un *intensificador*, su valor se multiplica por un factor $m$:
+
+#figure(kind: table,
+  tabla((auto, auto, auto, auto, auto, auto, auto, auto), (left, right, left, right, left, right, left, right),
+    ([Palabra], [$m$], [Palabra], [$m$], [Palabra], [$m$], [Palabra], [$m$]),
+    [_extremely_], [2], [_very_], [1,5], [_so_], [1,3], [_fairly_], [0,8],
+    [_incredibly_], [2], [_really_], [1,5], [_quite_], [1,2], [_somewhat_], [0,6],
+    [_absolutely_], [1,8], [_highly_], [1,5], [_pretty_], [1,1], [_slightly_], [0,5],
+    [], [], [_super_, _totally_], [1,5], [], [], [_barely_], [0,3],
+  ),
+  caption: [Intensificadores y su factor $m$ (sin intensificador, $m = 1$).],
+) <tab-intensidad>
+
+Los valores mayores que 1 refuerzan la opinión y los menores que 1 la atenúan. Como el valor final debe quedar entre $-1$ y $1$, se recorta: _very nice_ daría $"1,5" times "0,99" approx "1,49"$ y queda en 1.
+
+#ejemplo[intensidad en la reseña][
+  Sólo _easy_ tiene intensificador (_very_), así que su $m$ es 1,5; las demás opiniones tienen $m = 1$.
+]
+
+// =====================================================================
+= La polaridad de cada palabra
+
+La *polaridad* $p(a)$ de una palabra $a$ es un número entre $-1$ y $1$ que dice cuán positiva o negativa es: cerca de $1$ para _excellent_, cerca de $-1$ para _awful_ y cerca de 0 para palabras que sólo describen, como _cheap_ o _black_. Es la pieza que convierte las palabras en números.
+
+Para calcularla se usan vectores de palabras: spaCy representa cada palabra con un vector de 300 números, construido de modo que las palabras que se usan en contextos parecidos tienen vectores parecidos. La cercanía entre dos palabras se mide con la *similaridad coseno*,
 $ cos(a, b) = (a dot b) / (norm(a) norm(b)), $
-la misma medida que en las notas interpreta el coeficiente de correlación #notas("6.2.4") y mide la proximidad entre registros #notas("6.4"). Palabras de significado parecido tienen coseno cercano a 1.
+que vale 1 si los vectores apuntan en la misma dirección y 0 si no tienen relación. Siguiendo a Turney #cit(2), comparamos cada palabra con dos listas de diez palabras de signo conocido, las *semillas*:
+- positivas $P$: _good, great, excellent, perfect, amazing, awesome, wonderful, nice, fantastic, superb_;
+- negativas $N$: _bad, terrible, awful, poor, horrible, useless, worthless, disappointing, mediocre, lousy_.
 
-*(a) Centroide.* La idea original es comparar cada palabra con las dos listas:
-$ delta(a) = 1/abs(P) sum_(s in P) cos(a, s) - 1/abs(N) sum_(s in N) cos(a, s) = hat(a) dot (overline(P) - overline(N)), $
-donde $hat(a) = a \/ norm(a)$ y $overline(P)$, $overline(N)$ son los promedios de los vectores unitarios de cada lista (la igualdad se debe a que el producto interno es lineal). Es decir, *comparar con las dos listas equivale a proyectar la palabra sobre una dirección*, $d = overline(P) - overline(N)$: el *eje*, como en SemAxis #cit(1). La polaridad es
-$ p(a) = "recorte"_([-1, 1]) ((hat(a) dot hat(d)) / c), $
-donde $c$ es el promedio de $abs(hat(s) dot hat(d))$ sobre las semillas base, de modo que una semilla típica vale $plus.minus 1$. Las palabras con $abs(p(a)) < tau = "0,15"$ son descriptivas (_new, black_) y no cuentan.
+La polaridad es la similaridad media con las positivas menos la similaridad media con las negativas,
+$ p(a) = 1 / c (1/10 sum_(s in P) cos(a, s) - 1/10 sum_(s in N) cos(a, s)), $
+donde $c$ es una constante que ajusta la escala para que una semilla típica valga $plus.minus 1$ (el resultado se recorta a $[-1, 1]$). Una palabra que se parece más a las positivas que a las negativas tiene polaridad positiva. Las palabras con $abs(p(a)) < "0,15"$ se consideran descriptivas y no cuentan como opinión.
 
-*(b) Componentes principales.* Una semilla atípica desplaza el centroide. Alternativamente formamos la matriz $D$ cuyas filas son las diferencias $hat(p)_i - hat(n)_j$ entre cada semilla positiva y cada negativa, y calculamos $D^T D = U Lambda U^T$ #notas("8.3"), o la SVD de $D$ #notas("8.5"). El primer vector propio $u_1$ (el del mayor valor propio $lambda_1$) es la dirección en la que más varían las diferencias, y es el eje #cit(2). La proporción $lambda_1 \/ sum_k lambda_k$ (#dato("VarPCA") en nuestros datos) mide cuánto de la variación total captura ese único eje.
-
-*(c) Regresión logística.* Cada palabra de opinión de una reseña de entrenamiento recibe $y = 1$ si la reseña tiene 4--5 estrellas y $y = 0$ si tiene 1--2 (invertida si está negada), y se ajusta #notas("10.1.3")
-$ f(hat(a)) = 1 / (1 + e^(-(beta_0 + beta dot hat(a)))) $
-sobre #dato("NEntLogistico") ejemplos. El vector $beta$ es la dirección que mejor separa las palabras de reseñas positivas de las de negativas, y se usa como eje. La etiqueta es ruidosa: en la reseña de 1 estrella, _new_ recibiría $y = 0$ aunque no sea negativa.
-
-== Paso 4: negación e intensidad
-Si la palabra (o su verbo) está negada (_not, n't, never_) su valor cambia de signo; si tiene un intensificador se multiplica por $m$ (_very_ 1,5; _extremely_ 2; _slightly_ 0,5) #cit(12):
-$ v_i = "recorte"_([-1, 1]) ((-1)^("neg"_i) m_i p(a_i)). $
-
-== Paso 5: puntuación de la reseña
-$ S = (sum_i w_i v_i) / (sum_i w_i + alpha), quad
-  w_i = cases(2 & "si la opinión está en el título", 1 & "si no") times cases("1,5" & "si el aspecto es el producto", 1 & "si no"), $
-con $alpha = 1$. El título pesa el doble porque suele resumir el veredicto; las opiniones sobre el producto completo pesan más que las opiniones sobre una pieza; y $alpha$ equivale a una opinión ficticia de valor 0, de modo que una reseña con una sola opinión débil queda cerca de la neutralidad. En estrellas: $hat(r) = 3 + 2 S$. Comparamos tres configuraciones: *A* sólo adjetivos y promedio simple; *B* más verbos y adverbios; *C* más pesos y contracción.
-
-#ejemplo[la puntuación de las dos reseñas][
-  Con el eje #dato("EjeReal") y la configuración C:
-  - 5 estrellas: $sum w_i v_i =$ #dato("EjPosSumaWV") sobre #dato("EjPosN") opiniones con $sum w_i =$ #dato("EjPosSumaW"), luego $S =$ #dato("EjPosSC") (A: #dato("EjPosSA"); B: #dato("EjPosSB")).
-  - 1 estrella: $sum w_i v_i =$ #dato("EjNegSumaWV") sobre #dato("EjNegN") opiniones con $sum w_i =$ #dato("EjNegSumaW"), luego $S =$ #dato("EjNegSC") (A: #dato("EjNegSA"); B: #dato("EjNegSB")).
-
-  #espera La primera debe tener $S$ claramente positivo y la segunda claramente negativo; en la negativa, el título _Awful tasting water_ pesa el doble.
+#ejemplo[las polaridades de la reseña][
+  #align(center, tabla((auto, auto, auto, auto, auto, auto, auto, auto), (center,) * 8,
+    ([_great_], [_poor_], [_easy_], [_work_], [_perfectly_], [_clean_], [_fresh_], [_durable_]),
+    [1,000], [$-$0,755], [0,648], [0,452], [0,633], [0,462], [0,642], [0,517],
+  ))
+  _great_ y _poor_ son semillas y quedan cerca de los extremos. Todas pasan el umbral de 0,15; en cambio, _cheap_ (0,078) no pasaría.
 ]
 
 // =====================================================================
-= Evaluación
+= Las medidas
 
-Las estrellas son la única referencia disponible. Medimos (i) el coeficiente de correlación de Pearson #notas("6.2.4") entre $S$ y las estrellas, y (ii) una clasificación en las #dato("NPruebaBinaria") reseñas de prueba con 1--2 estrellas (negativas) o 4--5 (positivas); el #dato("PorcPositivas") de ellas es positivo. Una puntuación se convierte en clase con $hat(y) = 1$ si $S > theta$, eligiendo $theta$ en entrenamiento. Para cada clase $k$: precisión $P_k = "VP"_k \/ ("VP"_k + "FP"_k)$, exhaustividad $R_k = "VP"_k \/ ("VP"_k + "FN"_k)$ y $"F1"_k = 2 P_k R_k \/ (P_k + R_k)$; el F1 macro promedia las dos clases. Con clases desbalanceadas es más exigente que la exactitud: decir siempre "positiva" daría 90 % de exactitud pero un F1 macro de 0,47.
+Con el centro, la polaridad, la negación y la intensidad, obtenemos cuatro medidas.
 
-Métodos de referencia: el léxico de Hu y Liu #cit(5) (conteo de palabras positivas y negativas), VADER #cit(6), TF-IDF con regresión logística #cit(9) y DistilBERT #cit(10).
+*1. Valor de cada opinión.* Para la opinión $i$, con palabra $a_i$, factor de intensidad $m_i$ y $"neg"_i = 1$ si está negada (0 si no):
+$ v_i = "recorte"_([-1, 1]) ( (-1)^("neg"_i) dot m_i dot p(a_i) ). $
+
+*2. Puntuación de la reseña.* El promedio de los valores de sus $n$ opiniones:
+$ S = 1/n sum_(i=1)^n v_i, quad S in [-1, 1]. $
+Cada opinión pesa lo mismo, y dividir por $n$ mantiene $S$ entre $-1$ y $1$ sin importar la longitud: una reseña no resulta más positiva sólo por tener más opiniones. Si una reseña no tiene ninguna opinión, no recibe puntuación.
+
+*3. Valor de cada aspecto.* El promedio de los valores de las opiniones que tienen ese centro, junto con cuántas son positivas y cuántas negativas. Se puede calcular dentro de una reseña o sobre todas las reseñas de un producto; un valor bajo, o muchas opiniones negativas, señala un aspecto del que la gente se queja.
+
+*4. Puntuación del producto.* Si el producto tiene $k$ reseñas con puntuaciones $S_1, dots, S_k$, su puntuación es el promedio
+$ overline(S) = 1/k sum_(j=1)^k S_j . $
+Se promedian las reseñas, no todas las opiniones juntas, para que cada cliente cuente una vez, igual que en el promedio de estrellas de Amazon. Si se juntaran las opiniones, una reseña larga pesaría más que una corta. Por ejemplo, con una reseña de 10 opiniones de valor $"0,5"$ y otra de una sola opinión de valor $-"0,8"$:
+- promediando reseñas: $overline(S) = ("0,5" + (-"0,8")) \/ 2 = -"0,15"$, y las dos reseñas pesan lo mismo;
+- juntando opiniones: $(10 dot "0,5" - "0,8") \/ 11 approx "0,38"$, y la reseña larga decide el resultado.
+
+*Estrellas estimadas.* Para comparar $overline(S)$ con las estrellas hay que pasarla a la misma escala: $S$ va de $-1$ a $1$ y las estrellas de 1 a 5. Usamos una transformación lineal, $hat(r) = a + b overline(S)$, que conserva las proporciones (una diferencia el doble de grande en $overline(S)$ es una diferencia el doble de grande en estrellas). Los extremos deben coincidir:
++ $overline(S) = -1$ (todo negativo) corresponde a 1 estrella: $a - b = 1$;
++ $overline(S) = 1$ (todo positivo) corresponde a 5 estrellas: $a + b = 5$;
++ sumando las dos ecuaciones, $2a = 6$, luego $a = 3$; restándolas, $2b = 4$, luego $b = 2$.
+
+Así
+$ hat(r) = 3 + 2 overline(S). $
+Como comprobación, $overline(S) = 0$ (neutral) da 3 estrellas, la mitad de la escala. La misma fórmula sirve para una sola reseña: $hat(r) = 3 + 2 S$.
+
+#nota[$hat(r)$ es un cambio de escala para leer $overline(S)$ en estrellas, no una predicción de la calificación. Las reseñas reales mezclan opiniones de los dos signos, así que $overline(S)$ rara vez llega a los extremos y $hat(r)$ suele quedar por debajo de las estrellas reales (@tab-prod-s). Por eso sirve sobre todo para comparar productos entre sí.]
+
+#ejemplo[las medidas de la reseña][
+  #align(center, tabla((auto, auto, auto, auto, auto, auto), (left, left, right, right, center, right),
+    ([Centro], [Palabra], [$p$], [$m$], [Negada], [$v$]),
+    [_taste_], [_great_], [1,000], [1], [no], [1,000],
+    [_quality_], [_poor_], [$-$0,755], [1], [no], [$-$0,755],
+    [_installation_], [_easy_], [0,648], [1,5], [no], [0,972],
+    prod, [_work_], [0,452], [1], [no], [0,452],
+    prod, [_perfectly_], [0,633], [1], [no], [0,633],
+    [_water_], [_clean_], [0,462], [1], [no], [0,462],
+    [_water_], [_fresh_], [0,642], [1], [no], [0,642],
+    prod, [_durable_], [0,517], [1], [sí], [$-$0,517],
+  ))
+  *Reseña:* $S = "2,889" \/ 8 = "0,361"$, es decir, $hat(r) = 3 + 2 dot "0,361" approx "3,7"$ estrellas: una reseña positiva con reservas. \
+  *Aspectos:* _taste_ 1,00; _installation_ 0,97; _water_ $("0,462" + "0,642") \/ 2 = "0,55"$; #prod $("0,452" + "0,633" - "0,517") \/ 3 = "0,19"$; _quality_ $-"0,76"$. \
+  Las medidas por aspecto dicen lo que la cifra global no dice: el cliente está contento con el sabor, el agua y la instalación, y se queja de la calidad y la duración del filtro.
+]
 
 // =====================================================================
-= Resultados
+= Colecciones de palabras <sec-colecciones>
 
-== El ejemplo: los dos modelos sobre las dos reseñas
-
-#figure(kind: table,
-  tabla("ejemplo_pos", ([Fuente], [Aspecto], [Palabra], [Tipo], [Negada], [$m$], [$p$], [$v$], [$w$]),
-    alinear: (left, left, left, left, center, right, right, right, right), cursiva: (2,)),
-  caption: [Desglose de la reseña de 5 estrellas. $m$: intensidad; $p$: polaridad; $v$: valor; $w$: peso; "---": no cuenta ($abs(p) < tau$).],
-) <tab-ejpos>
+Además del analizador, el modelo usa varias listas de palabras fijas. Son las que deciden qué es una opinión, qué es un centro y cómo se modifica cada valor:
 
 #figure(kind: table,
-  tabla("ejemplo_neg", ([Fuente], [Aspecto], [Palabra], [Tipo], [Negada], [$m$], [$p$], [$v$], [$w$]),
-    alinear: (left, left, left, left, center, right, right, right, right), cursiva: (2,)),
-  caption: [Desglose de la reseña de 1 estrella.],
-) <tab-ejneg>
-
-VADER busca cada palabra en su diccionario (puntajes de $-4$ a $+4$ asignados por personas), suma ajustando por negaciones y mayúsculas, y normaliza la suma $x$ con $x \/ sqrt(x^2 + 15)$ #cit(6).
-
-#figure(kind: table,
-  table(
-    columns: (auto, auto, auto, 1fr), align: (left, center, center, left), inset: (x: 5pt, y: 3.5pt),
-    table.hline(stroke: 0.8pt),
-    table.header([], [*Nuestro modelo* ($S$; $hat(r)$)], [*VADER* (compound; $hat(r)$)], [*Palabras del diccionario de VADER*]),
-    table.hline(stroke: 0.5pt),
-    [5 estrellas], [#dato("EjPosSMejor"); #dato("EjPosR")], [#dato("EjPosVader"); #dato("EjPosVaderR")], [#vader_palabras("pos")],
-    [1 estrella], [#dato("EjNegSMejor"); #dato("EjNegR")], [#dato("EjNegVader"); #dato("EjNegVaderR")], [#vader_palabras("neg")],
-    table.hline(stroke: 0.8pt),
+  tabla((auto, auto, 1fr, auto), (left, right, left, left),
+    ([Colección], [Palabras], [Ejemplos], [Uso]),
+    [Semillas positivas y negativas], [10 + 10], [_good, great, excellent_ / _bad, terrible, poor_], [calcular la polaridad],
+    [Negaciones], [5], [_not, n't, never, no, hardly_], [cambiar el signo],
+    [Intensificadores], [15], [_very, extremely, slightly_ (@tab-intensidad)], [multiplicar el valor],
+    [Pronombres del producto], [7], [_it, this, that, they, these, those, one_], [centro #prod],
+    [Sustantivos genéricos], [7], [_product, item, unit, thing, purchase, machine, appliance_], [centro #prod],
+    [Verbos neutros], [67], [_be, have, buy, install, use, keep, read, send_], [no son opinión],
+    [Adverbios neutros], [41], [_only, finally, hopefully, recently, daily_], [no son opinión],
   ),
-  caption: [Los dos modelos sobre las dos reseñas ($hat(r) = 3 + 2 S$ o $3 + 2 dot "compound"$).],
-) <tab-dosmodelos>
+  caption: [Colecciones de palabras del modelo (archivo `src/nucleo.py`).],
+) <tab-colecciones>
 
-#nota[Comenten si los dos modelos aciertan el signo y en qué se diferencian: nuestro modelo dice sobre qué aspecto recae cada opinión (agua, valor, producto); VADER sólo da una cifra global.]
-
-== ¿Captura el eje la polaridad?
-Verificamos cada eje contra el léxico anotado de Hu y Liu #cit(5): fracción de palabras (sin contar las semillas del eje) cuyo signo coincide con la etiqueta, y área bajo la curva ROC de $p(a)$ (0,5 es azar; 1 es separación perfecta).
-
-#figure(kind: table,
-  tabla("lexico", ([Eje], [Palabras], [Acuerdo de signo], [AUC]), alinear: (left, right, right, right)),
-  caption: [Validación de los ejes contra el léxico de Hu y Liu.],
-) <tab-lexico>
-
-== Configuraciones y comparación con otros métodos
-
-#figure(kind: table,
-  tabla("ablacion", ([Eje], [Config.], [Cobertura], [$r$], [F1#super[$-$]], [F1#super[$+$]], [F1 macro]),
-    alinear: (left, center, right, right, right, right, right)),
-  caption: [Configuraciones en prueba. Cobertura: reseñas con al menos una opinión; $r$: correlación de Pearson con las estrellas. En negrita, la configuración elegida en entrenamiento.],
-) <tab-ablacion>
-
-Con el eje #dato("MejorEje"), añadir verbos y adverbios llevó la cobertura de #dato("CobA") a #dato("CobB") y el F1 macro de #dato("FMacroA") a #dato("FMacroB"); los pesos y la contracción lo llevaron a #dato("FMacroC"). Frente al prototipo inicial (centroide base, configuración A; F1 macro #dato("BaseFMacro")), la configuración elegida obtuvo #dato("MejorFMacro").
-
-#figure(kind: table,
-  text(size: 9.5pt, tabla("comparacion", ([Método], [Familia], [P#super[$-$]], [R#super[$-$]], [F1#super[$-$]], [P#super[$+$]], [R#super[$+$]], [F1#super[$+$]], [F1 macro], [$r$]),
-    alinear: (left, left, right, right, right, right, right, right, right, right))),
-  caption: [Comparación en prueba (1--2 frente a 4--5 estrellas).],
-) <tab-comparacion>
-
-#figure(kind: image, figura_res("comparacion", 72%), caption: [F1 macro en prueba por método.]) <fig-comparacion>
-
-#nota[Ubiquen el modelo entre los de referencia y comenten la clase negativa (F1#super[$-$]), la más difícil.]
-
-== Productos, aspectos y fecha
-
-#figure(kind: image, figura_res("cajas", 66%), caption: [Distribución de $S$ según las estrellas. Si la medida funciona, las medianas crecen con las estrellas.]) <fig-cajas>
-
-*El producto de ejemplo.* Las 300 reseñas del filtro everydrop (#dato("EjId")), tomadas de sus #dato("EjNResenas") reseñas escritas, tienen en promedio #dato("EjEstrellasMuestra") estrellas; su puntuación media es $overline(S) =$ #dato("EjSMedia"), es decir, $hat(r) =$ #dato("EjRMedia") estrellas (@tab-productos y @fig-productos).
-
-#figure(kind: image, figura_res("productos", 58%), caption: [Estrellas promedio frente a estrellas estimadas del texto, por producto.]) <fig-productos>
-
-*Aspectos frecuentes.* Como Hu y Liu #cit(5), un aspecto es frecuente si aparece en al menos el 1 % de las reseñas del producto (soporte mínimo). Un valor medio negativo señala un aspecto que genera quejas.
-
-#figure(kind: table,
-  tabla("aspectos", ([Producto], [Aspecto], [Menciones], [Soporte], [Positivas], [Negativas], [Valor medio]),
-    alinear: (left, left, right, right, right, right, right), cursiva: (1,)),
-  caption: [Los tres aspectos frecuentes más mencionados de cada producto.],
-) <tab-aspectos>
-
-#figure(kind: table,
-  tabla("anio", ([Año], [Reseñas], [Estrellas], [$overline(S)$]), alinear: (center, right, right, right)),
-  caption: [Estrellas y puntuación media por año (años con al menos 20 reseñas).],
-) <tab-anio>
-
-*Desacuerdos.* #dato("NDesacuerdos") reseñas con al menos dos opiniones tienen un texto que contradice la calificación (4--5 estrellas con $S < -"0,3"$, o 1--2 estrellas con $S > "0,3"$).
-
-#figure(kind: table,
-  tabla("ejemplos", ([Estrellas], [$S$], [Título], [Extracto]), columnas: (auto, auto, 30%, 1fr),
-    alinear: (center, right, left, left), cursiva: (2,)),
-  caption: [Ejemplos de desacuerdo entre estrellas y texto.],
-) <tab-desacuerdos>
-
-#nota[Clasifiquen los desacuerdos: el cliente realmente se contradice, o es un error del método (sarcasmo, comparación con otro producto, negación lejana).]
+Al aplicar las reglas a las 1 498 reseñas se forma una colección más: la de las opiniones encontradas. Son 5 075 pares (centro, palabra): 2 345 con un adjetivo, 2 391 con un verbo y 339 con un adverbio, sobre 470 centros distintos; 204 están negadas y 187 tienen intensificador.
 
 // =====================================================================
-= Análisis de un Producto
+= Base de datos
 
-El cuaderno incluye dos funciones para usar el modelo:
-```python
-analizar_producto("P1")        # o el ASIN, p. ej. "B00UXG4WR8"
-comparar_modelos(resena_id)    # nuestro modelo y VADER sobre una reseña
-```
-`analizar_producto` reporta las calificaciones en Amazon, las estrellas promedio de la muestra, $overline(S)$ con su margen $plus.minus 2 sigma \/ sqrt(n)$, las estrellas estimadas, los porcentajes de reseñas con texto positivo y negativo, los desacuerdos y los aspectos frecuentes. `comparar_modelos` hace, para cualquier reseña, el cálculo de @tab-ejpos y @tab-dosmodelos.
+El análisis sintáctico es la parte lenta: tarda minutos. Por eso se hace *una sola vez* y su resultado se guarda en una base de datos relacional (SQLite). Todas las medidas de la sección anterior se calculan después con consultas SQL, sin volver a leer el texto. Las tablas son:
+- `productos`: un registro por producto (código, nombre, tienda, precio, calificaciones);
+- `resenas`: un registro por reseña (producto, estrellas, título, texto, fecha);
+- `opiniones`: un registro por opinión (reseña, centro, palabra, tipo, negada, intensidad), como las filas del ejemplo;
+- `polaridades`: un registro por palabra con su polaridad;
+- `puntuaciones`: la puntuación $S$ de cada reseña.
 
-// =====================================================================
-= Limitaciones y Trabajo Futuro
+#nota[La polaridad se guarda en su propia tabla y no junto a cada opinión. La palabra _great_ aparece cientos de veces en `opiniones`, pero su polaridad es una sola: guardada en cada opinión estaría repetida cientos de veces, y al cambiar las semillas habría que corregirla en todas sus apariciones. Separada, cada polaridad se guarda una vez; cambiar las semillas sólo cambia la tabla `polaridades`, y las opiniones se vuelven a puntuar con una consulta.]
 
-- *Referencia ruidosa.* Las estrellas no son una anotación del texto; justamente los desacuerdos son el fenómeno de interés.
-- *Reglas sintácticas.* No se captan sujetos coordinados (_ice_ en @fig-arbol), frases sin sujeto (_Very easy to install_), sarcasmo ni comparaciones.
-- *Polaridad independiente del aspecto.* _cheap_ es bueno para el precio y malo para la calidad, pero un eje le asigna un único valor.
-- *Vectores.* El modelo mediano de spaCy comprime los vectores y llega a asignar el mismo vector a _good_ y _bad_; por eso se usa el modelo grande, y el cuaderno verifica que sean distintos.
-- *Modelos de aspectos.* Comparar con los modelos neuronales de PyABSA #cit(14), que resuelven las mismas dos tareas (extraer el aspecto y clasificar su polaridad) con datos anotados.
-
-// =====================================================================
-= Referencias
-#set text(size: 9.5pt)
-#set enum(numbering: "[1]")
-+ J. An, H. Kwak y Y.-Y. Ahn. SemAxis: A lightweight framework to characterize domain-specific word semantics beyond sentiment. _Proc. ACL_, 2018.
-+ T. Bolukbasi, K.-W. Chang, J. Zou, V. Saligrama y A. Kalai. Man is to computer programmer as woman is to homemaker? Debiasing word embeddings. _NeurIPS_, 2016.
-+ M. Honnibal, I. Montani, S. Van Landeghem y A. Boyd. spaCy: Industrial-strength natural language processing in Python. Zenodo, 2020.
-+ Y. Hou, J. Li, Z. He, A. Yan, X. Chen y J. McAuley. Bridging language and items for retrieval and recommendation. _arXiv:2403.03952_, 2024.
-+ M. Hu y B. Liu. Mining and summarizing customer reviews. _Proc. ACM SIGKDD_, 2004, pp. 168--177.
-+ C. J. Hutto y E. Gilbert. VADER: A parsimonious rule-based model for sentiment analysis of social media text. _Proc. ICWSM_, 2014.
-+ T. Mikolov, I. Sutskever, K. Chen, G. Corrado y J. Dean. Distributed representations of words and phrases and their compositionality. _NIPS_, 2013.
-+ G. A. Miller. WordNet: A lexical database for English. _Communications of the ACM_, 38(11):39--41, 1995.
-+ F. Pedregosa et al. Scikit-learn: Machine learning in Python. _JMLR_, 12:2825--2830, 2011.
-+ V. Sanh, L. Debut, J. Chaumond y T. Wolf. DistilBERT, a distilled version of BERT. _arXiv:1910.01108_, 2019.
-+ H. Sarria. _Notas de clase: Análisis de Bases de Datos_. Departamento de Matemáticas, Universidad Nacional de Colombia, 2026.
-+ M. Taboada, J. Brooke, M. Tofiloski, K. Voll y M. Stede. Lexicon-based methods for sentiment analysis. _Computational Linguistics_, 37(2):267--307, 2011.
-+ P. D. Turney. Thumbs up or thumbs down? Semantic orientation applied to unsupervised classification of reviews. _Proc. ACL_, 2002.
-+ H. Yang, C. Zhang y K. Li. PyABSA: A modularized framework for reproducible aspect-based sentiment analysis. _Proc. CIKM_, 2023.
-
-#set text(size: 11pt)
-// =====================================================================
-= Anexo: Consultas SQL
-
-Puntuación de cada reseña (configuración B):
+La puntuación de cada reseña, por ejemplo, es un promedio agrupado por reseña:
 ```sql
 SELECT o.resena_id,
        AVG(MAX(-1.0, MIN(1.0,
            CASE WHEN o.negada = 1 THEN -1 ELSE 1 END * o.intensidad * p.polaridad))) AS S,
        COUNT(*) AS n_opiniones
 FROM opiniones o
-JOIN polaridades p ON p.palabra = o.palabra AND p.eje = :eje
+JOIN polaridades p ON p.palabra = o.palabra AND p.eje = 'centroide_base'
 WHERE ABS(p.polaridad) >= 0.15
 GROUP BY o.resena_id;
 ```
+La medida por aspecto es la misma consulta agrupada por producto y centro en lugar de por reseña.
 
-Aspectos frecuentes por producto (soporte mínimo del 1 %, Hu y Liu):
-```sql
-WITH v AS (
-    SELECT o.resena_id, o.aspecto,
-           MAX(-1.0, MIN(1.0, CASE WHEN o.negada = 1 THEN -1 ELSE 1 END
-                              * o.intensidad * p.polaridad)) AS valor
-    FROM opiniones o
-    JOIN polaridades p ON p.palabra = o.palabra AND p.eje = :eje
-    WHERE ABS(p.polaridad) >= 0.15)
-SELECT pr.id_corto, v.aspecto, COUNT(*) AS menciones,
-       1.0 * COUNT(DISTINCT v.resena_id) / n.total AS soporte,
-       SUM(v.valor > 0) AS positivas, SUM(v.valor < 0) AS negativas
-FROM v
-JOIN resenas r USING (resena_id)
-JOIN productos pr USING (parent_asin)
-JOIN (SELECT parent_asin, COUNT(*) AS total FROM resenas GROUP BY parent_asin) n
-     USING (parent_asin)
-WHERE v.aspecto <> '<producto>'
-GROUP BY pr.parent_asin, v.aspecto, n.total
-HAVING 1.0 * COUNT(DISTINCT v.resena_id) / n.total >= 0.01;
-```
+// =====================================================================
+= Comparación con las estrellas
+
+Nadie ha marcado a mano cuáles opiniones son positivas, así que la única referencia disponible son las estrellas que cada persona le puso a su reseña. Si nuestras medidas son acertadas, deberían ir de la mano con ellas. Las cifras de esta sección se calculan sobre las 1 213 reseñas (81 %) que tienen al menos una opinión.
+
+*Por estrellas.* La puntuación mediana crece con las estrellas (@tab-estrellas) y la correlación entre $S$ y las estrellas es 0,54. Las reseñas positivas se reconocen bien: el 94 % de las de 4 y 5 estrellas tiene $S > 0$. Las negativas no tanto: sólo el 52 % de las de 1 y 2 estrellas tiene $S < 0$.
+
+#figure(kind: table,
+  tabla((auto, auto, auto, auto), (center, right, right, right),
+    ([Estrellas], [Reseñas con opiniones], [Mediana de $S$], [Con $S < 0$]),
+    [1], [128], [$-$0,04], [55 %],
+    [2], [28], [0,13], [36 %],
+    [3], [59], [0,15], [37 %],
+    [4], [103], [0,45], [13 %],
+    [5], [895], [0,55], [5 %],
+  ),
+  caption: [Puntuación de la reseña según sus estrellas.],
+) <tab-estrellas>
+
+#nota[Las reseñas negativas se reconocen peor porque muchas quejas sobre electrodomésticos no usan adjetivos de opinión sino hechos: _it stopped working after two months_, _it didn't fit_. En la primera, _work_ cuenta como positiva, ya que el modelo no sabe que _stopped_ la invierte; en la segunda, _fit_ es un verbo neutro y no cuenta.]
+
+*Por producto.* El orden de los productos por $overline(S)$ coincide con su orden por estrellas, salvo en dos pares cuyas estrellas difieren en 0,02 o menos (@tab-prod-s). Las estrellas estimadas quedan por debajo de las reales, porque las reseñas mezclan opiniones de los dos signos; sirven para comparar productos entre sí más que para predecir la calificación.
+
+#figure(kind: table,
+  tabla((auto, auto, auto, auto), (left, right, right, right),
+    ([Producto], [Estrellas (muestra)], [$overline(S)$], [$3 + 2 overline(S)$]),
+    [P3 Keurig K&J], [4,86], [0,603], [4,21],
+    [P2 Linda's Essentials], [4,44], [0,419], [3,84],
+    [P5 Frigidaire], [4,42], [0,466], [3,93],
+    [P4 GE], [3,92], [0,283], [3,57],
+    [P1 everydrop], [3,91], [0,368], [3,74],
+  ),
+  caption: [Estrellas promedio y puntuación media por producto.],
+) <tab-prod-s>
+
+*Por aspecto.* En los tres filtros de nevera (P1, P4, P5) el aspecto más mencionado es el propio filtro, con valores medios bajos (entre 0,24 y 0,38) y muchas opiniones negativas, mientras que el precio es claramente positivo (entre 0,45 y 0,71). Los clientes están conformes con lo que pagan y se quejan del funcionamiento del filtro, algo que las estrellas solas no dicen.
+
+#figure(kind: table,
+  tabla((auto, auto, auto, auto, auto, auto), (left, left, right, right, right, right),
+    ([Producto], [Aspecto], [Menciones], [Positivas], [Negativas], [Valor medio]),
+    [P1], [_filter_], [95], [63], [32], [0,25],
+    [], [_price_], [23], [21], [2], [0,55],
+    [P2], [_gap_], [40], [33], [7], [0,22],
+    [], [_stove_], [19], [19], [0], [0,44],
+    [P3], [_filter_], [75], [70], [5], [0,59],
+    [], [_price_], [63], [62], [1], [0,77],
+    [P4], [_filter_], [75], [50], [25], [0,24],
+    [], [_price_], [25], [21], [4], [0,45],
+    [P5], [_filter_], [62], [48], [14], [0,38],
+    [], [_price_], [21], [21], [0], [0,71],
+  ),
+  caption: [Aspectos más mencionados de cada producto.],
+) <tab-aspectos>
+
+*Trabajo futuro: validar las medidas de otra manera.* Las estrellas son una referencia imperfecta: califican la experiencia completa, no cada opinión, y a veces contradicen el texto (una reseña de 1 estrella que dice _They work great_). Una validación más directa sería tomar una muestra de opiniones, pedirles a dos o más personas que marquen si cada una es positiva o negativa y sobre qué aspecto recae, y medir cuánto coincide el modelo con ellas (y cuánto coinciden ellas entre sí). También se podrían comparar las polaridades con un diccionario de palabras ya anotado, como el de Hu y Liu #cit(1).
+
+// =====================================================================
+= Limitaciones y mejoras
+
+- *Frases de hechos.* _stop_ + verbo (_stopped working_) no invierte el verbo, y las quejas sin adjetivos (_it didn't fit_) no se capturan.
+- *Negación sobre el sustantivo.* En _Not a great filter_, _not_ cuelga de _filter_ y no de _great_, así que la negación se pierde.
+- *Una polaridad por palabra.* _cheap_ es bueno para el precio y malo para la calidad, pero recibe un único valor.
+- *Frases sin sujeto.* _Very easy to install_ no tiene un sustantivo al que conectar _easy_.
+- *Comparaciones.* En _a new filter from another store worked fine_, la opinión se le atribuye al producto reseñado.
+
+// =====================================================================
+= Conclusiones
+
+Descomponer cada oración en un centro y sus palabras de opinión permite pasar de una cifra global a medidas por aspecto: en los filtros de nevera, el precio es positivo y las quejas se concentran en el funcionamiento. La polaridad de cada palabra se obtiene sin anotar datos, comparándola con dos listas de diez semillas, y la negación y la intensidad ajustan su signo y su fuerza. Guardar las opiniones en una base de datos permite calcular todas las medidas con SQL sin volver a procesar el texto. La medida va de la mano con las estrellas en las reseñas positivas, pero reconoce sólo la mitad de las negativas; mejorar las reglas para las frases de hechos y validar con opiniones marcadas a mano son los siguientes pasos.
+
+// =====================================================================
+#heading(numbering: none)[Referencias]
+#set text(size: 9.5pt)
+#set enum(numbering: "[1]")
++ M. Hu y B. Liu. Mining and summarizing customer reviews. _Proc. ACM SIGKDD_, 2004, pp. 168--177.
++ P. D. Turney. Thumbs up or thumbs down? Semantic orientation applied to unsupervised classification of reviews. _Proc. ACL_, 2002.
++ Y. Hou, J. Li, Z. He, A. Yan, X. Chen y J. McAuley. Bridging language and items for retrieval and recommendation. _arXiv:2403.03952_, 2024.
+
+#set text(size: 11pt)
+// =====================================================================
+#heading(numbering: none)[Anexo: dónde se hace cada paso en el cuaderno]
+
+#tabla((auto, 1fr), (left, left),
+  ([Sección del cuaderno], [Qué hace]),
+  [3. Datos], [Descarga y selecciona productos y reseñas],
+  [4. Base de datos], [Crea las tablas en SQLite],
+  [6. Análisis sintáctico], [Divide en oraciones y extrae los pares (centro, palabra)],
+  [7–8. Semillas y ejes], [Calcula la polaridad de cada palabra],
+  [9. Medida], [Calcula $S$ de cada reseña],
+  [11. Análisis con SQL], [Medidas por producto, por aspecto y por año],
+  [13c. Analizar un producto], [`analizar_producto("P1")` y `comparar_modelos(resena_id)`],
+)
