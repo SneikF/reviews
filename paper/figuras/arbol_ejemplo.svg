@@ -1,0 +1,129 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="740.0" viewBox="0 0 760 740.0" font-family="New Computer Modern, Latin Modern Roman, serif" xmlns:c2pa="http://c2pa.org/manifest">
+<rect width="100%" height="100%" fill="#ffffff"/>
+<text x="14" y="26" font-size="13" font-weight="bold" fill="#1f4e79">(a) Título: <tspan font-weight="normal" font-style="italic" fill="#222">Great taste, poor quality</tspan></text>
+<line x1="334.8" y1="66.0" x2="251.8" y2="96.0" stroke="#2e7d32" stroke-width="1.2"/>
+<rect x="265.3" y="76.6" width="36.0" height="15" rx="3" fill="#ffffff" opacity="0.92"/>
+<text x="283.3" y="88.6" font-size="11" font-family="DejaVu Sans Mono, monospace" text-anchor="middle" fill="#555">amod</text>
+<line x1="500.8" y1="120.0" x2="414.1" y2="150.0" stroke="#2e7d32" stroke-width="1.2"/>
+<rect x="429.0" y="130.6" width="36.0" height="15" rx="3" fill="#ffffff" opacity="0.92"/>
+<text x="447.0" y="142.6" font-size="11" font-family="DejaVu Sans Mono, monospace" text-anchor="middle" fill="#555">amod</text>
+<line x1="334.8" y1="66.0" x2="500.8" y2="96.0" stroke="#1f4e79" stroke-width="1.2"/>
+<rect x="416.2" y="76.6" width="43.0" height="15" rx="3" fill="#ffffff" opacity="0.92"/>
+<text x="437.7" y="88.6" font-size="11" font-family="DejaVu Sans Mono, monospace" text-anchor="middle" fill="#555">appos</text>
+<rect x="225.3" y="96.0" width="53.0" height="24" rx="5" fill="#e3f1e0" stroke="#2e7d32" stroke-width="1.6"/>
+<text x="251.8" y="112.5" font-size="13" font-style="italic" text-anchor="middle" fill="#1b5e20">Great</text>
+<rect x="308.3" y="42.0" width="53.0" height="24" rx="5" fill="#dbe7f3" stroke="#1f4e79" stroke-width="1.6"/>
+<text x="334.8" y="58.5" font-size="13" font-style="italic" text-anchor="middle" fill="#1f4e79">taste</text>
+<rect x="391.3" y="150.0" width="45.6" height="24" rx="5" fill="#e3f1e0" stroke="#2e7d32" stroke-width="1.6"/>
+<text x="414.1" y="166.5" font-size="13" font-style="italic" text-anchor="middle" fill="#1b5e20">poor</text>
+<rect x="466.9" y="96.0" width="67.8" height="24" rx="5" fill="#dbe7f3" stroke="#1f4e79" stroke-width="1.6"/>
+<text x="500.8" y="112.5" font-size="13" font-style="italic" text-anchor="middle" fill="#1f4e79">quality</text>
+<line x1="14" y1="188.0" x2="746" y2="188.0" stroke="#e2e2e2" stroke-width="1"/>
+<text x="14" y="216.0" font-size="13" font-weight="bold" fill="#1f4e79">(b) Oración 2: <tspan font-weight="normal" font-style="italic" fill="#222">The installation was very easy and it works perfectly.</tspan></text>
+<line x1="142.1" y1="310.0" x2="40.6" y2="340.0" stroke="#9a9a9a" stroke-width="1.2"/>
+<rect x="64.7" y="320.6" width="29.0" height="15" rx="3" fill="#ffffff" opacity="0.92"/>
+<text x="79.2" y="332.6" font-size="11" font-family="DejaVu Sans Mono, monospace" text-anchor="middle" fill="#555">det</text>
+<line x1="243.6" y1="256.0" x2="142.1" y2="286.0" stroke="#1f4e79" stroke-width="1.2"/>
+<rect x="159.2" y="266.6" width="43.0" height="15" rx="3" fill="#ffffff" opacity="0.92"/>
+<text x="180.7" y="278.6" font-size="11" font-family="DejaVu Sans Mono, monospace" text-anchor="middle" fill="#555">nsubj</text>
+<line x1="391.1" y1="310.0" x2="315.5" y2="340.0" stroke="#b7791f" stroke-width="1.2"/>
+<rect x="319.2" y="320.6" width="50.0" height="15" rx="3" fill="#ffffff" opacity="0.92"/>
+<text x="344.2" y="332.6" font-size="11" font-family="DejaVu Sans Mono, monospace" text-anchor="middle" fill="#555">advmod</text>
+<line x1="243.6" y1="256.0" x2="391.1" y2="286.0" stroke="#2e7d32" stroke-width="1.2"/>
+<rect x="313.5" y="266.6" width="43.0" height="15" rx="3" fill="#ffffff" opacity="0.92"/>
+<text x="335.0" y="278.6" font-size="11" font-family="DejaVu Sans Mono, monospace" text-anchor="middle" fill="#555">acomp</text>
+<line x1="243.6" y1="256.0" x2="463.0" y2="286.0" stroke="#9a9a9a" stroke-width="1.2"/>
+<rect x="368.6" y="266.6" width="22.0" height="15" rx="3" fill="#ffffff" opacity="0.92"/>
+<text x="379.6" y="278.6" font-size="11" font-family="DejaVu Sans Mono, monospace" text-anchor="middle" fill="#555">cc</text>
+<line x1="599.4" y1="310.0" x2="527.5" y2="340.0" stroke="#1f4e79" stroke-width="1.2"/>
+<rect x="533.3" y="320.6" width="43.0" height="15" rx="3" fill="#ffffff" opacity="0.92"/>
+<text x="554.8" y="332.6" font-size="11" font-family="DejaVu Sans Mono, monospace" text-anchor="middle" fill="#555">nsubj</text>
+<line x1="243.6" y1="256.0" x2="599.4" y2="286.0" stroke="#2e7d32" stroke-width="1.2"/>
+<rect x="446.2" y="266.6" width="36.0" height="15" rx="3" fill="#ffffff" opacity="0.92"/>
+<text x="464.2" y="278.6" font-size="11" font-family="DejaVu Sans Mono, monospace" text-anchor="middle" fill="#555">conj</text>
+<line x1="599.4" y1="310.0" x2="697.2" y2="340.0" stroke="#2e7d32" stroke-width="1.2"/>
+<rect x="635.0" y="320.6" width="50.0" height="15" rx="3" fill="#ffffff" opacity="0.92"/>
+<text x="660.0" y="332.6" font-size="11" font-family="DejaVu Sans Mono, monospace" text-anchor="middle" fill="#555">advmod</text>
+<rect x="21.5" y="340.0" width="38.2" height="24" rx="5" fill="#ffffff" stroke="#9a9a9a" stroke-width="1"/>
+<text x="40.6" y="356.5" font-size="13" font-style="italic" text-anchor="middle" fill="#444444">The</text>
+<rect x="89.7" y="286.0" width="104.8" height="24" rx="5" fill="#dbe7f3" stroke="#1f4e79" stroke-width="1.6"/>
+<text x="142.1" y="302.5" font-size="13" font-style="italic" text-anchor="middle" fill="#1f4e79">installation</text>
+<rect x="224.5" y="232.0" width="38.2" height="24" rx="5" fill="#ffffff" stroke="#9a9a9a" stroke-width="1"/>
+<text x="243.6" y="248.5" font-size="13" font-style="italic" text-anchor="middle" fill="#444444">was</text>
+<rect x="292.7" y="340.0" width="45.6" height="24" rx="5" fill="#fdf0d5" stroke="#b7791f" stroke-width="1.6"/>
+<text x="315.5" y="356.5" font-size="13" font-style="italic" text-anchor="middle" fill="#8a5a12">very</text>
+<rect x="368.3" y="286.0" width="45.6" height="24" rx="5" fill="#e3f1e0" stroke="#2e7d32" stroke-width="1.6"/>
+<text x="391.1" y="302.5" font-size="13" font-style="italic" text-anchor="middle" fill="#1b5e20">easy</text>
+<rect x="443.9" y="286.0" width="38.2" height="24" rx="5" fill="#ffffff" stroke="#9a9a9a" stroke-width="1"/>
+<text x="463.0" y="302.5" font-size="13" font-style="italic" text-anchor="middle" fill="#444444">and</text>
+<rect x="512.1" y="340.0" width="30.8" height="24" rx="5" fill="#dbe7f3" stroke="#1f4e79" stroke-width="1.6"/>
+<text x="527.5" y="356.5" font-size="13" font-style="italic" text-anchor="middle" fill="#1f4e79">it</text>
+<rect x="572.9" y="286.0" width="53.0" height="24" rx="5" fill="#e3f1e0" stroke="#2e7d32" stroke-width="1.6"/>
+<text x="599.4" y="302.5" font-size="13" font-style="italic" text-anchor="middle" fill="#1b5e20">works</text>
+<rect x="655.9" y="340.0" width="82.6" height="24" rx="5" fill="#e3f1e0" stroke="#2e7d32" stroke-width="1.6"/>
+<text x="697.2" y="356.5" font-size="13" font-style="italic" text-anchor="middle" fill="#1b5e20">perfectly</text>
+<line x1="14" y1="378.0" x2="746" y2="378.0" stroke="#e2e2e2" stroke-width="1"/>
+<text x="14" y="406.0" font-size="13" font-weight="bold" fill="#1f4e79">(c) Oración 3: <tspan font-weight="normal" font-style="italic" fill="#222">The water is clean and fresh.</tspan></text>
+<line x1="266.6" y1="500.0" x2="191.0" y2="530.0" stroke="#9a9a9a" stroke-width="1.2"/>
+<rect x="205.2" y="510.6" width="29.0" height="15" rx="3" fill="#ffffff" opacity="0.92"/>
+<text x="219.7" y="522.6" font-size="11" font-family="DejaVu Sans Mono, monospace" text-anchor="middle" fill="#555">det</text>
+<line x1="338.5" y1="446.0" x2="266.6" y2="476.0" stroke="#1f4e79" stroke-width="1.2"/>
+<rect x="272.4" y="456.6" width="43.0" height="15" rx="3" fill="#ffffff" opacity="0.92"/>
+<text x="293.9" y="468.6" font-size="11" font-family="DejaVu Sans Mono, monospace" text-anchor="middle" fill="#555">nsubj</text>
+<line x1="338.5" y1="446.0" x2="410.4" y2="476.0" stroke="#2e7d32" stroke-width="1.2"/>
+<rect x="361.6" y="456.6" width="43.0" height="15" rx="3" fill="#ffffff" opacity="0.92"/>
+<text x="383.1" y="468.6" font-size="11" font-family="DejaVu Sans Mono, monospace" text-anchor="middle" fill="#555">acomp</text>
+<line x1="410.4" y1="500.0" x2="486.0" y2="530.0" stroke="#9a9a9a" stroke-width="1.2"/>
+<rect x="446.3" y="510.6" width="22.0" height="15" rx="3" fill="#ffffff" opacity="0.92"/>
+<text x="457.3" y="522.6" font-size="11" font-family="DejaVu Sans Mono, monospace" text-anchor="middle" fill="#555">cc</text>
+<line x1="410.4" y1="500.0" x2="561.6" y2="530.0" stroke="#2e7d32" stroke-width="1.2"/>
+<rect x="486.1" y="510.6" width="36.0" height="15" rx="3" fill="#ffffff" opacity="0.92"/>
+<text x="504.1" y="522.6" font-size="11" font-family="DejaVu Sans Mono, monospace" text-anchor="middle" fill="#555">conj</text>
+<rect x="171.9" y="530.0" width="38.2" height="24" rx="5" fill="#ffffff" stroke="#9a9a9a" stroke-width="1"/>
+<text x="191.0" y="546.5" font-size="13" font-style="italic" text-anchor="middle" fill="#444444">The</text>
+<rect x="240.1" y="476.0" width="53.0" height="24" rx="5" fill="#dbe7f3" stroke="#1f4e79" stroke-width="1.6"/>
+<text x="266.6" y="492.5" font-size="13" font-style="italic" text-anchor="middle" fill="#1f4e79">water</text>
+<rect x="323.1" y="422.0" width="30.8" height="24" rx="5" fill="#ffffff" stroke="#9a9a9a" stroke-width="1"/>
+<text x="338.5" y="438.5" font-size="13" font-style="italic" text-anchor="middle" fill="#444444">is</text>
+<rect x="383.9" y="476.0" width="53.0" height="24" rx="5" fill="#e3f1e0" stroke="#2e7d32" stroke-width="1.6"/>
+<text x="410.4" y="492.5" font-size="13" font-style="italic" text-anchor="middle" fill="#1b5e20">clean</text>
+<rect x="466.9" y="530.0" width="38.2" height="24" rx="5" fill="#ffffff" stroke="#9a9a9a" stroke-width="1"/>
+<text x="486.0" y="546.5" font-size="13" font-style="italic" text-anchor="middle" fill="#444444">and</text>
+<rect x="535.1" y="530.0" width="53.0" height="24" rx="5" fill="#e3f1e0" stroke="#2e7d32" stroke-width="1.6"/>
+<text x="561.6" y="546.5" font-size="13" font-style="italic" text-anchor="middle" fill="#1b5e20">fresh</text>
+<line x1="14" y1="568.0" x2="746" y2="568.0" stroke="#e2e2e2" stroke-width="1"/>
+<text x="14" y="596.0" font-size="13" font-weight="bold" fill="#1f4e79">(d) Oración 4: <tspan font-weight="normal" font-style="italic" fill="#222">However, it is not durable.</tspan></text>
+<line x1="376.3" y1="636.0" x2="236.2" y2="666.0" stroke="#9a9a9a" stroke-width="1.2"/>
+<rect x="264.4" y="646.6" width="50.0" height="15" rx="3" fill="#ffffff" opacity="0.92"/>
+<text x="289.4" y="658.6" font-size="11" font-family="DejaVu Sans Mono, monospace" text-anchor="middle" fill="#555">advmod</text>
+<line x1="376.3" y1="636.0" x2="315.5" y2="666.0" stroke="#1f4e79" stroke-width="1.2"/>
+<rect x="317.1" y="646.6" width="43.0" height="15" rx="3" fill="#ffffff" opacity="0.92"/>
+<text x="338.6" y="658.6" font-size="11" font-family="DejaVu Sans Mono, monospace" text-anchor="middle" fill="#555">nsubj</text>
+<line x1="376.3" y1="636.0" x2="440.8" y2="666.0" stroke="#b23b2e" stroke-width="1.2"/>
+<rect x="401.8" y="646.6" width="29.0" height="15" rx="3" fill="#ffffff" opacity="0.92"/>
+<text x="416.3" y="658.6" font-size="11" font-family="DejaVu Sans Mono, monospace" text-anchor="middle" fill="#555">neg</text>
+<line x1="376.3" y1="636.0" x2="523.8" y2="666.0" stroke="#2e7d32" stroke-width="1.2"/>
+<rect x="446.3" y="646.6" width="43.0" height="15" rx="3" fill="#ffffff" opacity="0.92"/>
+<text x="467.8" y="658.6" font-size="11" font-family="DejaVu Sans Mono, monospace" text-anchor="middle" fill="#555">acomp</text>
+<rect x="202.3" y="666.0" width="67.8" height="24" rx="5" fill="#ffffff" stroke="#9a9a9a" stroke-width="1"/>
+<text x="236.2" y="682.5" font-size="13" font-style="italic" text-anchor="middle" fill="#444444">However</text>
+<rect x="300.1" y="666.0" width="30.8" height="24" rx="5" fill="#dbe7f3" stroke="#1f4e79" stroke-width="1.6"/>
+<text x="315.5" y="682.5" font-size="13" font-style="italic" text-anchor="middle" fill="#1f4e79">it</text>
+<rect x="360.9" y="612.0" width="30.8" height="24" rx="5" fill="#ffffff" stroke="#9a9a9a" stroke-width="1"/>
+<text x="376.3" y="628.5" font-size="13" font-style="italic" text-anchor="middle" fill="#444444">is</text>
+<rect x="421.7" y="666.0" width="38.2" height="24" rx="5" fill="#fbe3e1" stroke="#b23b2e" stroke-width="1.6"/>
+<text x="440.8" y="682.5" font-size="13" font-style="italic" text-anchor="middle" fill="#8e2a20">not</text>
+<rect x="489.9" y="666.0" width="67.8" height="24" rx="5" fill="#e3f1e0" stroke="#2e7d32" stroke-width="1.6"/>
+<text x="523.8" y="682.5" font-size="13" font-style="italic" text-anchor="middle" fill="#1b5e20">durable</text>
+<line x1="14" y1="704.0" x2="746" y2="704.0" stroke="#e2e2e2" stroke-width="1"/>
+<rect x="14" y="718.0" width="16" height="13" rx="3" fill="#dbe7f3" stroke="#1f4e79" stroke-width="1.4"/>
+<text x="36" y="729.0" font-size="12" fill="#333">centro</text>
+<rect x="104" y="718.0" width="16" height="13" rx="3" fill="#e3f1e0" stroke="#2e7d32" stroke-width="1.4"/>
+<text x="126" y="729.0" font-size="12" fill="#333">palabra de opinión</text>
+<rect x="278" y="718.0" width="16" height="13" rx="3" fill="#fdf0d5" stroke="#b7791f" stroke-width="1.4"/>
+<text x="300" y="729.0" font-size="12" fill="#333">intensificador</text>
+<rect x="424" y="718.0" width="16" height="13" rx="3" fill="#fbe3e1" stroke="#b23b2e" stroke-width="1.4"/>
+<text x="446" y="729.0" font-size="12" fill="#333">negación</text>
+<rect x="528" y="718.0" width="16" height="13" rx="3" fill="#ffffff" stroke="#9a9a9a" stroke-width="1.4"/>
+<text x="550" y="729.0" font-size="12" fill="#333">otras palabras</text>
+<metadata><c2pa:manifest>AAAWgmp1bWIAAAAeanVtZGMycGEAEQAQgAAAqgA4m3EDYzJwYQAAABZcanVtYgAAAEdqdW1kYzJtYQARABCAAACqADibcQN1cm46YzJwYTphYzQ2NDc3YS1iMTU2LTQyYzQtYWExZC04M2VhODQzMmUxMzEAAAADl2p1bWIAAAApanVtZGMyYXMAEQAQgAAAqgA4m3EDYzJwYS5hc3NlcnRpb25zAAAAALxqdW1iAAAARGp1bWRjYm9yABEAEIAAAKoAOJtxE2MycGEuaW5ncmVkaWVudC52MwAAAAAYYzJzaIbWGrR0nz9CNms3xosFF9gAAABwY2JvcqNpZGM6Zm9ybWF0bWltYWdlL3N2Zyt4bWxqaW5zdGFuY2VJRHgseG1wOmlpZDpmMTFhNjFhOC1iMGJhLTQyMDEtYWY5ZS03NzA3ZGJlYTM4MWFscmVsYXRpb25zaGlwaHBhcmVudE9mAAAB4mp1bWIAAABBanVtZGNib3IAEQAQgAAAqgA4m3ETYzJwYS5hY3Rpb25zLnYyAAAAABhjMnNoLjhe9h1uluP8fj6hpfqrMgAAAZljYm9yomdhY3Rpb25zgqJmYWN0aW9ua2MycGEub3BlbmVkanBhcmFtZXRlcnOha2luZ3JlZGllbnRzgaJjdXJseC1zZWxmI2p1bWJmPWMycGEuYXNzZXJ0aW9ucy9jMnBhLmluZ3JlZGllbnQudjNkaGFzaFggawEcIkge6ckeLFDJG+qgT8W7+8c8KggiEBqB2S7UWkekZmFjdGlvbngdY29tLmFudGhyb3BpYy5jbGF1ZGUucHJvdmlkZWRqcGFyYW1ldGVyc6F4H2NvbS5hbnRocm9waWMub3JpZ2luLWNvbmZpZGVuY2VndW5rbm93bmtkZXNjcmlwdGlvbnhmQ2xhdWRlIHByb3ZpZGVkIHRoaXMgZmlsZSBhdCB0aGUgcmVxdWVzdCBvZiBhIHVzZXIgYW5kIG1heSBoYXZlIGNyZWF0ZWQgb3IgbW9kaWZpZWQgdGhlIGZpbGUgY29udGVudHMubXNvZnR3YXJlQWdlbnShZG5hbWVmQ2xhdWRlcmFsbEFjdGlvbnNJbmNsdWRlZPUAAADIanVtYgAAAEBqdW1kY2JvcgARABCAAACqADibcRNjMnBhLmhhc2guZGF0YQAAAAAYYzJzaLsZQKv0up2lTpd9n1HpMBQAAACAY2JvcqVjYWxnZnNoYTI1NmNwYWRMAAAAAAAAAAAAAAAAZGhhc2hYIKeagNG/NimepVqZPglOoNncgRT7JTL/oK9z8JewBrPcZG5hbWVuanVtYmYgbWFuaWZlc3RqZXhjbHVzaW9uc4GiZXN0YXJ0GTVVZmxlbmd0aBkeBAAAAj5qdW1iAAAAJ2p1bWRjMmNsABEAEIAAAKoAOJtxA2MycGEuY2xhaW0udjIAAAACD2Nib3KlY2FsZ2ZzaGEyNTZpc2lnbmF0dXJleE1zZWxmI2p1bWJmPS9jMnBhL3VybjpjMnBhOmFjNDY0NzdhLWIxNTYtNDJjNC1hYTFkLTgzZWE4NDMyZTEzMS9jMnBhLnNpZ25hdHVyZWppbnN0YW5jZUlEeCx4bXA6aWlkOmZjYjJhOWMyLTFmNTctNDc1NS1iZTNmLTlmNzRiZjdkMjI3ZnJjcmVhdGVkX2Fzc2VydGlvbnODomN1cmx4LXNlbGYjanVtYmY9YzJwYS5hc3NlcnRpb25zL2MycGEuaW5ncmVkaWVudC52M2RoYXNoWCBrARwiSB7pyR4sUMkb6qBPxbv7xzwqCCIQGoHZLtRaR6JjdXJseCpzZWxmI2p1bWJmPWMycGEuYXNzZXJ0aW9ucy9jMnBhLmFjdGlvbnMudjJkaGFzaFggQjVluFyMCEa2vCabwV6bHwou66MQkJfnYcM0AVYhLduiY3VybHgpc2VsZiNqdW1iZj1jMnBhLmFzc2VydGlvbnMvYzJwYS5oYXNoLmRhdGFkaGFzaFggb5HXQ3NTpHfoJjLu1xT81O0iS4ySt2AeowZtXP2x/W10Y2xhaW1fZ2VuZXJhdG9yX2luZm+jZG5hbWVvQW50aHJvcGljIEZpbGVzZ3ZlcnNpb25lMS4wLjBrc3BlY1ZlcnNpb25lMi40LjAAABA4anVtYgAAAChqdW1kYzJjcwARABCAAACqADibcQNjMnBhLnNpZ25hdHVyZQAAABAIY2JvctKEWQISogEmGCFZAgowggIGMIIBjaADAgECAhRA5aAK7sI50L64g/oGQgU9Z1UTADAKBggqhkjOPQQDAzBJMRcwFQYDVQQKEw5BbnRocm9waWMsIFBCQzEuMCwGA1UEAxMlQW50aHJvcGljIENvbnRlbnQgQ3JlZGVudGlhbHMgUm9vdCBDQTAeFw0yNjA4MDcxODQzNTZaFw0yODA4MDYxOTQzNTZaMEQxFzAVBgNVBAoTDkFudGhyb3BpYywgUEJDMSkwJwYDVQQDEyBBbnRocm9waWMgQ2xhdWRlIENvbnRlbnQgU2lnbmluZzBZMBMGByqGSM49AgEGCCqGSM49AwEHA0IABJh6CmvLUBgFFNU0vUKlOVtE6djd17L5SuwX0LemFisBM3dkd/3cyjxFA3Qo5S46fX0/ihY0VZ7mfb9KF703t5OjWDBWMA4GA1UdDwEB/wQEAwIHgDAVBgNVHSUEDjAMBgorBgEEAYPoXgIBMAwGA1UdEwEB/wQCMAAwHwYDVR0jBBgwFoAUzlHiBIFOZFsj+OPEz5o+nMHXXMIwCgYIKoZIzj0EAwMDZwAwZAIwMXMdFJ4BetLLVY7ORuE9noqbbAZOZn/aArXyTwFAZfKrPzxF2vPoJNf1+UCdg1XGAjBwX1zd9WGqYkqmL5SFqw1QySjr1zJfpJM9+1rdDwSPLMOPOjKuiXjoU/pUUeG9RwmhY3BhZFkNngAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAPZYQEBulNwqXCIuRNL1orbmZNbgGWDp/TCwwZwFTmZRRgk6fAHBTW+CMOSqdifxwVIO3E6jE2C/0HjrfdlZNa5NUCc=</c2pa:manifest></metadata></svg>

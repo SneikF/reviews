@@ -175,11 +175,18 @@ Sólo necesitamos unas pocas etiquetas del árbol:
     [_very_], [adverbio], [_easy_], [`advmod`],
     [_easy_], [adjetivo], [_was_], [`acomp`],
   ))
-  La raíz es _was_. Del verbo cuelgan el sujeto _installation_ y el adjetivo _easy_, y de _easy_ cuelga _very_.
+  La raíz es _was_. Del verbo cuelgan el sujeto _installation_ y el adjetivo _easy_, y de _easy_ cuelga _very_. La @fig-arbol dibuja este árbol, junto con los del título y las demás oraciones.
 ]
 
+#figure(image("figuras/arbol_ejemplo.svg", width: 80%),
+  placement: auto,
+  caption: [Árboles de dependencias (esquema) de la reseña del ejemplo. Cada palabra cuelga de la palabra de la que depende; se omiten los signos de puntuación.],
+) <fig-arbol>
+
+En la @fig-arbol, las palabras conservan su orden en la oración y cada panel muestra una de las reglas de la @sec-opinion: (a) adjetivos pegados a un sustantivo (`amod`); (b) un adjetivo que completa al verbo (`acomp`) con su intensificador, y un verbo con su adverbio; (c) adjetivos coordinados (`conj`); (d) la negación (`neg`). Es el análisis que se espera para estas oraciones; la sección 8 del cuaderno muestra el árbol que produce spaCy para cada una.
+
 == Qué es el centro
-*El centro de una opinión es el sustantivo del que habla esa opinión*, es decir, el aspecto del producto que se está evaluando. En el árbol se encuentra así:
+*El centro de una opinión es el sustantivo del que habla esa opinión*, es decir, el aspecto del producto que se está evaluando. En el árbol se encuentra así (los recuadros azules de la @fig-arbol):
 - si el adjetivo está pegado a un sustantivo (`amod`), el centro es ese sustantivo: _great taste_ #sym.arrow _taste_;
 - si el adjetivo completa a un verbo (`acomp`), el centro es el sujeto de ese verbo: _the installation was easy_ #sym.arrow _installation_;
 - si la opinión es un verbo o un adverbio, el centro es el sujeto del verbo: _it works perfectly_ #sym.arrow _it_.
@@ -195,10 +202,10 @@ Dos casos especiales: los pronombres que se refieren al producto (_it, this, the
 ]
 
 // =====================================================================
-= Palabras de opinión y negación
+= Palabras de opinión y negación <sec-opinion>
 
 == Cómo se asocian al centro
-El modelo recorre cada palabra de la oración y la registra como opinión cuando cumple una de las reglas de la @tab-reglas. Hay tres tipos de palabras de opinión:
+El modelo recorre cada palabra de la oración y la registra como opinión cuando cumple una de las reglas de la @tab-reglas; en la @fig-arbol, las palabras de opinión son los recuadros verdes. Hay tres tipos de palabras de opinión:
 
 #figure(kind: table,
   tabla((auto, 1fr, auto), (left, left, left),
