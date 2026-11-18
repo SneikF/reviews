@@ -84,7 +84,7 @@ Esneider Fabián Sierra Alba
 #v(0.4em)
 #block(fill: luma(244), stroke: 0.5pt + luma(170), inset: 8pt, radius: 2pt, width: 100%)[
   #set text(size: 10pt)
-  *Resumen.* Una reseña de Amazon combina unas estrellas con un texto. Las estrellas dicen _cuánto_ le gustó el producto al cliente, pero no _qué_ le gustó. Proponemos descomponer el texto en oraciones, encontrar en cada una el *centro* (aquello de lo que se habla) y las palabras de opinión conectadas a él, y darle a cada palabra un valor entre $-1$ y $1$. Con esos valores se obtienen medidas por opinión, por reseña, por aspecto y por producto, que se guardan en una base de datos y se consultan con SQL. Sobre 1 498 reseñas de 5 productos, la medida de la reseña crece con las estrellas y acierta el signo en el 94 % de las reseñas positivas, pero sólo en el 52 % de las negativas.
+  *Resumen.* Una reseña de Amazon combina unas estrellas con un texto. Las estrellas dicen _cuánto_ le gustó el producto al cliente, pero no _qué_ le gustó. Proponemos descomponer el texto en oraciones, encontrar en cada una el centro (aquello de lo que se habla) y las palabras de opinión conectadas a él, y darle a cada palabra un valor entre $-1$ y $1$. Con esos valores se obtienen medidas por opinión, por reseña, por aspecto y por producto, que se guardan en una base de datos y se consultan con SQL. Sobre 1 498 reseñas de 5 productos, la medida de la reseña crece con las estrellas y acierta el signo en el 94 % de las reseñas positivas, pero sólo en el 52 % de las negativas.
 ]
 
 // =====================================================================
@@ -92,7 +92,7 @@ Esneider Fabián Sierra Alba
 
 Las plataformas de comercio electrónico acumulan miles de reseñas por producto. Nadie puede leerlas todas, y las estrellas no dicen si el cliente se queja del precio, del sabor del agua o de la instalación. Hu y Liu #cit(1) propusieron resumir las reseñas por _características_ del producto: encontrar de qué se habla y si se habla bien o mal. Turney #cit(2) propuso medir lo positiva que es una palabra comparándola con palabras de significado conocido, como _excellent_ y _poor_.
 
-Nuestro modelo combina las dos ideas. *Cada oración tiene un centro ---el objeto del que se habla--- y palabras conectadas a él que expresan una opinión.* Si sabemos cuán positiva es cada una de esas palabras, podemos resumir cada reseña, cada aspecto y cada producto en una cifra.
+Nuestro modelo combina las dos ideas. Cada oración tiene un centro ---el objeto del que se habla--- y palabras conectadas a él que expresan una opinión. Si sabemos cuán positiva es cada una de esas palabras, podemos resumir cada reseña, cada aspecto y cada producto en una cifra.
 
 Para explicar cada paso usamos siempre la misma reseña de un filtro de agua para nevera. La escribimos nosotros, del mismo estilo que las del conjunto de datos, para que cada regla aparezca una vez y se vea con claridad. Los valores numéricos son los que asigna el modelo: la sección 8 del cuaderno le aplica el modelo a esta reseña, y la función `explicar_resena` hace el mismo desglose para cualquier otra.
 
@@ -104,7 +104,7 @@ Para explicar cada paso usamos siempre la misma reseña de un filtro de agua par
 // =====================================================================
 = Datos: cómo se obtienen
 
-Usamos *Amazon Reviews 2023* #cit(3), un conjunto de datos público del McAuley Lab (#link("https://amazon-reviews-2023.github.io/")[amazon-reviews-2023.github.io]) con 571 millones de reseñas en 33 categorías. Cada categoría tiene dos archivos comprimidos en formato JSON Lines (un registro por línea):
+Usamos Amazon Reviews 2023 #cit(3), un conjunto de datos público del McAuley Lab (#link("https://amazon-reviews-2023.github.io/")[amazon-reviews-2023.github.io]) con 571 millones de reseñas en 33 categorías. Cada categoría tiene dos archivos comprimidos en formato JSON Lines (un registro por línea):
 - `Appliances.jsonl.gz`: las reseñas, con estrellas, título, texto, código del producto (`parent_asin`), usuario y fecha;
 - `meta_Appliances.jsonl.gz`: los productos, con nombre, tienda, precio, calificación promedio y número total de calificaciones.
 
@@ -133,10 +133,10 @@ El resultado se guarda en la carpeta `datos/` (`candidatos_Appliances.csv` y `mu
 == De un párrafo a oraciones
 El título y el texto se procesan por separado, porque el título es una unidad propia. Primero se uniformizan los apóstrofos (_I’m_ → _I'm_) para que se reconozcan las contracciones. Luego el analizador sintáctico de la librería spaCy (modelo `en_core_web_lg`) lee el texto completo y hace tres cosas con cada palabra:
 - la reconoce como sustantivo, adjetivo, verbo, adverbio, pronombre...;
-- obtiene su forma base o *lema* (_works_ → _work_, _best_ → _good_);
+- obtiene su forma base (_works_ → _work_, _best_ → _good_);
 - la conecta con la palabra de la que depende, con una etiqueta que dice qué papel cumple.
 
-Estas conexiones forman un *árbol*: en cada oración hay una palabra principal, normalmente el verbo, de la que dependen todas las demás. Por eso la división en oraciones sale del mismo análisis: una oración termina donde termina su árbol. El punto ayuda, pero no basta (_Mr. Smith_ no corta la oración, y una reseña sin puntos sí puede tener varias).
+Estas conexiones forman un árbol: en cada oración hay una palabra principal, normalmente el verbo, de la que dependen todas las demás. Por eso la división en oraciones sale del mismo análisis: una oración termina donde termina su árbol. El punto ayuda, pero no basta (_Mr. Smith_ no corta la oración, y una reseña sin puntos sí puede tener varias).
 
 #ejemplo[la reseña dividida en oraciones][
   El texto tiene cuatro oraciones; con el título son cinco unidades:
@@ -186,7 +186,7 @@ Sólo necesitamos unas pocas etiquetas del árbol:
 En la @fig-arbol, las palabras conservan su orden en la oración y cada panel muestra una de las reglas de la @sec-opinion: (a) adjetivos pegados a un sustantivo (`amod`); (b) un adjetivo que completa al verbo (`acomp`) con su intensificador, y un verbo con su adverbio; (c) adjetivos coordinados (`conj`); (d) la negación (`neg`). Es el análisis que se espera para estas oraciones; la sección 8 del cuaderno muestra el árbol que produce spaCy para cada una.
 
 == Qué es el centro
-*El centro de una opinión es el sustantivo del que habla esa opinión*, es decir, el aspecto del producto que se está evaluando. En el árbol se encuentra así (los recuadros azules de la @fig-arbol):
+El centro de una opinión es el sustantivo del que habla esa opinión, es decir, el aspecto del producto que se está evaluando. En el árbol se encuentra así (los recuadros azules de la @fig-arbol):
 - si el adjetivo está pegado a un sustantivo (`amod`), el centro es ese sustantivo: _great taste_ #sym.arrow _taste_;
 - si el adjetivo completa a un verbo (`acomp`), el centro es el sujeto de ese verbo: _the installation was easy_ #sym.arrow _installation_;
 - si la opinión es un verbo o un adverbio, el centro es el sujeto del verbo: _it works perfectly_ #sym.arrow _it_.
@@ -222,7 +222,7 @@ El modelo recorre cada palabra de la oración y la registra como opinión cuando
 No todo verbo ni todo adverbio expresa una opinión: _bought_, _install_ o _use_ describen acciones, y _only_ o _finally_ no califican nada. Por eso hay listas de verbos y adverbios que se descartan (@sec-colecciones).
 
 == Negación
-Una palabra está *negada* si de ella, o del verbo del que depende, cuelga una negación (_not, n't, never, no, hardly_). En _it is not durable_, _not_ no cuelga de _durable_ sino del verbo _is_; como _durable_ también depende de _is_, la regla la encuentra. Una palabra negada cambia de signo: _durable_ es positiva, _not durable_ es negativa.
+Una palabra está negada si de ella, o del verbo del que depende, cuelga una negación (_not, n't, never, no, hardly_). En _it is not durable_, _not_ no cuelga de _durable_ sino del verbo _is_; como _durable_ también depende de _is_, la regla la encuentra. Una palabra negada cambia de signo: _durable_ es positiva, _not durable_ es negativa.
 
 #ejemplo[las opiniones de la reseña][
   Las reglas encuentran ocho opiniones (la última columna se explica en la @sec-intensidad):
@@ -243,7 +243,7 @@ Una palabra está *negada* si de ella, o del verbo del que depende, cuelga una n
 // =====================================================================
 = Intensidad <sec-intensidad>
 
-Las palabras como _very_ o _slightly_ no expresan una opinión por sí mismas, pero cambian su fuerza: _very easy_ es más que _easy_ y _slightly noisy_ es menos que _noisy_. Si una palabra de opinión tiene colgando (`advmod`) un *intensificador*, su valor se multiplica por un factor $m$:
+Las palabras como _very_ o _slightly_ no expresan una opinión por sí mismas, pero cambian su fuerza: _very easy_ es más que _easy_ y _slightly noisy_ es menos que _noisy_. Si una palabra de opinión tiene colgando (`advmod`) un intensificador, su valor se multiplica por un factor $m$:
 
 #figure(kind: table,
   tabla((auto, auto, auto, auto, auto, auto, auto, auto), (left, right, left, right, left, right, left, right),
@@ -265,11 +265,11 @@ Los valores mayores que 1 refuerzan la opinión y los menores que 1 la atenúan.
 // =====================================================================
 = La polaridad de cada palabra
 
-La *polaridad* $p(a)$ de una palabra $a$ es un número entre $-1$ y $1$ que dice cuán positiva o negativa es: cerca de $1$ para _excellent_, cerca de $-1$ para _awful_ y cerca de 0 para palabras que sólo describen, como _cheap_ o _black_. Es la pieza que convierte las palabras en números.
+La polaridad $p(a)$ de una palabra $a$ es un número entre $-1$ y $1$ que dice cuán positiva o negativa es: cerca de $1$ para _excellent_, cerca de $-1$ para _awful_ y cerca de 0 para palabras que sólo describen, como _cheap_ o _black_. Es la pieza que convierte las palabras en números.
 
-Para calcularla se usan vectores de palabras: spaCy representa cada palabra con un vector de 300 números, construido de modo que las palabras que se usan en contextos parecidos tienen vectores parecidos. La cercanía entre dos palabras se mide con la *similaridad coseno*,
+Para calcularla se usan vectores de palabras: spaCy representa cada palabra con un vector de 300 números, construido de modo que las palabras que se usan en contextos parecidos tienen vectores parecidos. La cercanía entre dos palabras se mide con la similaridad coseno,
 $ cos(a, b) = (a dot b) / (norm(a) norm(b)), $
-que vale 1 si los vectores apuntan en la misma dirección y 0 si no tienen relación. Siguiendo a Turney #cit(2), comparamos cada palabra con dos listas de diez palabras de signo conocido, las *semillas*:
+que vale 1 si los vectores apuntan en la misma dirección y 0 si no tienen relación. Siguiendo a Turney #cit(2), comparamos cada palabra con dos listas de diez palabras de signo conocido, las semillas:
 - positivas $P$: _good, great, excellent, perfect, amazing, awesome, wonderful, nice, fantastic, superb_;
 - negativas $N$: _bad, terrible, awful, poor, horrible, useless, worthless, disappointing, mediocre, lousy_.
 
