@@ -1,10 +1,8 @@
 // =====================================================================
-// SentiData — artículo principal
-// Documento autocontenido (no lee resultados/resultados.json): las cifras de resultados
-// se calcularon sobre datos/resenas.db con el método "centroide_base|B" del cuaderno
-// (semillas base, adjetivos + verbos + adverbios, promedio simple).
-// Versión anterior, más detallada: articulo_detallado.typ
-// Compilar:  typst compile articulo.typ
+// SentiData — artículo del proyecto
+// Las cifras de los ejemplos y de la sección de comparación las calcula el cuaderno
+// notebooks/02_sentimiento_aspectos.ipynb (secciones 8 a 10) sobre datos/resenas.db.
+// Compilar:  typst compile sentiData_projecto.typ
 // =====================================================================
 
 #set document(title: "SentiData: Transformando reseñas en métricas", author: (
@@ -96,7 +94,7 @@ Las plataformas de comercio electrónico acumulan miles de reseñas por producto
 
 Nuestro modelo combina las dos ideas. *Cada oración tiene un centro ---el objeto del que se habla--- y palabras conectadas a él que expresan una opinión.* Si sabemos cuán positiva es cada una de esas palabras, podemos resumir cada reseña, cada aspecto y cada producto en una cifra.
 
-Para explicar cada paso usamos siempre la misma reseña de un filtro de agua para nevera. La escribimos nosotros, del mismo estilo que las del conjunto de datos, para que cada regla aparezca una vez y se vea con claridad. Los valores numéricos son los que asigna el modelo; la función `explicar_resena` del cuaderno reproduce el desglose completo de cualquier reseña.
+Para explicar cada paso usamos siempre la misma reseña de un filtro de agua para nevera. La escribimos nosotros, del mismo estilo que las del conjunto de datos, para que cada regla aparezca una vez y se vea con claridad. Los valores numéricos son los que asigna el modelo: la sección 8 del cuaderno le aplica el modelo a esta reseña, y la función `explicar_resena` hace el mismo desglose para cualquier otra.
 
 #ejemplo[la reseña][
   *Título:* _Great taste, poor quality_ \
@@ -115,7 +113,7 @@ Usamos *Amazon Reviews 2023* #cit(3), un conjunto de datos público del McAuley 
 + Se recorren una vez las 2 128 605 reseñas de la categoría. Para cada uno de esos productos se cuentan sus reseñas escritas y se guarda una muestra al azar de 300.
 + Se eligen los 5 productos más calificados que tienen al menos 300 reseñas escritas (@tab-productos).
 
-El resultado se guarda en la carpeta `datos/` (`candidatos_Appliances.csv` y `muestra_Appliances.csv.gz`), de modo que las siguientes ejecuciones no vuelven a descargar nada. Quedan 1 498 reseñas, de las cuales un 30 % se reserva para la evaluación.
+El resultado se guarda en la carpeta `datos/` (`candidatos_Appliances.csv` y `muestra_Appliances.csv.gz`), de modo que las siguientes ejecuciones no vuelven a descargar nada. Quedan 1 498 reseñas.
 
 #figure(kind: table,
   tabla((auto, 1fr, auto, auto), (left, left, right, right),
@@ -425,7 +423,7 @@ Nadie ha marcado a mano cuáles opiniones son positivas, así que la única refe
     [P5], [_filter_], [62], [48], [14], [0,38],
     [], [_price_], [21], [21], [0], [0,71],
   ),
-  caption: [Aspectos más mencionados de cada producto.],
+  caption: [Dos aspectos de cada producto: el más mencionado y el precio (en P2, que no tiene opiniones frecuentes sobre el precio, los dos más mencionados).],
 ) <tab-aspectos>
 
 *Trabajo futuro: validar las medidas de otra manera.* Las estrellas son una referencia imperfecta: califican la experiencia completa, no cada opinión, y a veces contradicen el texto (una reseña de 1 estrella que dice _They work great_). Una validación más directa sería tomar una muestra de opiniones, pedirles a dos o más personas que marquen si cada una es positiva o negativa y sobre qué aspecto recae, y medir cuánto coincide el modelo con ellas (y cuánto coinciden ellas entre sí). También se podrían comparar las polaridades con un diccionario de palabras ya anotado, como el de Hu y Liu #cit(1).
@@ -456,13 +454,17 @@ Descomponer cada oración en un centro y sus palabras de opinión permite pasar 
 // =====================================================================
 #heading(numbering: none)[Anexo: dónde se hace cada paso en el cuaderno]
 
-#tabla((auto, 1fr), (left, left),
-  ([Sección del cuaderno], [Qué hace]),
-  [3. Datos], [Descarga y selecciona productos y reseñas],
-  [4. Base de datos], [Crea las tablas en SQLite],
-  [6. Análisis sintáctico], [Divide en oraciones y extrae los pares (centro, palabra)],
-  [7–8. Semillas y ejes], [Calcula la polaridad de cada palabra],
-  [9. Medida], [Calcula $S$ de cada reseña],
-  [11. Análisis con SQL], [Medidas por producto, por aspecto y por año],
-  [13c. Analizar un producto], [`analizar_producto("P1")` y `comparar_modelos(resena_id)`],
+El cuaderno `notebooks/02_sentimiento_aspectos.ipynb` calcula todo lo que aparece en este artículo, y `src/nucleo.py` contiene las reglas y las colecciones de palabras.
+
+#tabla((auto, 1fr, auto), (left, left, left),
+  ([Sección del cuaderno], [Qué hace], [Sección del artículo]),
+  [3. Datos], [Descarga y selecciona productos y reseñas], [2],
+  [4. Base de datos], [Crea las cinco tablas en SQLite], [9],
+  [5. Oraciones y opiniones], [Divide en oraciones y extrae los pares (centro, palabra) con negación e intensidad], [3, 4 y 5],
+  [6. Polaridad], [Calcula la polaridad de cada palabra con las semillas], [6],
+  [7. Medidas], [Calcula el valor de cada opinión y $S$ de cada reseña], [7],
+  [8. El ejemplo], [Aplica el modelo a la reseña del ejemplo], [3 a 7],
+  [9. Colecciones], [Cuenta las listas de palabras y las opiniones encontradas], [8],
+  [10. Comparación], [Medidas por estrellas, por producto y por aspecto], [10],
+  [11. Analizar un producto], [`analizar_producto("P1")`], [---],
 )

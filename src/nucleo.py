@@ -1,7 +1,6 @@
-"""Núcleo del método: semillas (WordNet), ejes semánticos (centroide, PCA, logística),
-extracción de adjetivos, verbos y adverbios, y medida S con pesos y contracción.
-
-Es el mismo código de la sección 5 del cuaderno 02_sentimiento_aspectos.ipynb.
+"""Núcleo de SentiData: colecciones de palabras, polaridad por semillas, extracción de pares
+(centro, palabra de opinión) y medidas. Lo usa el cuaderno notebooks/02_sentimiento_aspectos.ipynb
+y corresponde a las secciones 3 a 8 del artículo paper/sentiData_projecto.typ.
 """
 import numpy as np
 import pandas as pd
@@ -42,21 +41,19 @@ def comprobar_vectores(vec):
         raise ValueError("good y bad tienen el mismo vector (o no tienen vector): use cargar_spacy('en_core_web_lg').")
 
 
-# ============================================================ 1. Listas de semillas
+
+# ============================================================ 1. Colecciones de palabras
+# Semillas: diez palabras positivas y diez negativas de signo conocido (sección 6 del artículo)
 SEMILLAS_POS_BASE = ["good", "great", "excellent", "perfect", "amazing", "awesome",
                      "wonderful", "nice", "fantastic", "superb"]
 SEMILLAS_NEG_BASE = ["bad", "terrible", "awful", "poor", "horrible", "useless",
                      "worthless", "disappointing", "mediocre", "lousy"]
-# Palabras propias del dominio (electrodomésticos)
-SEMILLAS_POS_DOMINIO = ["sturdy", "quiet", "reliable", "durable", "efficient", "easy",
-                        "convenient", "solid", "powerful", "effective"]
-SEMILLAS_NEG_DOMINIO = ["leaky", "noisy", "flimsy", "defective", "broken", "loud",
-                        "faulty", "unreliable", "fragile", "useless"]
-
+# Intensificadores y su factor m (sección 5)
 INTENSIFICADORES = {"very": 1.5, "really": 1.5, "extremely": 2.0, "super": 1.5,
                     "so": 1.3, "incredibly": 2.0, "absolutely": 1.8, "totally": 1.5,
                     "highly": 1.5, "quite": 1.2, "pretty": 1.1, "fairly": 0.8,
                     "somewhat": 0.6, "slightly": 0.5, "barely": 0.3}
+# Negaciones: cambian el signo (sección 4.2)
 NEGACIONES = {"not", "n't", "never", "no", "hardly"}
 # Verbos demasiado generales para expresar opinión por sí mismos
 VERBOS_NEUTROS = {"be", "have", "do", "get", "make", "use", "buy", "go", "say", "take",
@@ -90,58 +87,21 @@ def unitario(v):
     return v / n if n > 0 else v
 
 
-# ============================================================ 2. Expansión con WordNet
-def _sinonimos_antonimos(palabra, wn, max_sentidos=2):
-    """Sinónimos y antónimos de los `max_sentidos` sentidos adjetivales más frecuentes."""
-    sin, ant = set(), set()
-    for s in wn.synsets(palabra, pos=wn.ADJ)[:max_sentidos]:
-        for lema in s.lemmas():
-            n = lema.name().lower()
-            if n.isalpha():
-                sin.add(n)
-            for a in lema.antonyms():
-                if a.name().isalpha():
-                    ant.add(a.name().lower())
-    return sin, ant
 
+# ============================================================ 2. Polaridad de cada palabra
+class Polaridad:
+    """p(w) = cos(w, d) / escala, recortada a [-1, 1], con d = media(P) - media(N).
 
-def expandir_semillas(pos, neg, wn, vec, iteraciones=1, max_sentidos=2, filtro=None, umbral=0.15):
-    """Propagación de Hu y Liu (2004): un sinónimo conserva la orientación y un antónimo la
-    invierte. Se descartan palabras sin vector, palabras ambiguas (en ambas listas) y, si se
-    da `filtro` (un eje de referencia), las que no tienen en ese eje el signo esperado con
-    magnitud de al menos `umbral`."""
-    P, N = set(pos), set(neg)
-    for _ in range(iteraciones):
-        nP, nN = set(), set()
-        for w in P:
-            s, a = _sinonimos_antonimos(w, wn, max_sentidos); nP |= s; nN |= a
-        for w in N:
-            s, a = _sinonimos_antonimos(w, wn, max_sentidos); nN |= s; nP |= a
-        P |= nP; N |= nN
-    ambiguas = P & N
-    P = {w for w in P - ambiguas if vec(w) is not None}
-    N = {w for w in N - ambiguas if vec(w) is not None}
-    if filtro is not None:
-        P = {w for w in P if w in pos or (filtro(w) or 0) >= umbral}
-        N = {w for w in N if w in neg or (filtro(w) or 0) <= -umbral}
-    return sorted(P), sorted(N)
+    cos(w, d) es proporcional a la similaridad media de w con las semillas positivas menos su
+    similaridad media con las negativas. `escala` = valor absoluto medio de las semillas, para
+    que una semilla típica valga +-1."""
 
-
-# ============================================================ 3. Ejes semánticos
-class EjeSemantico:
-    """polaridad(w) = cos(w, d) / escala, recortada a [-1, 1].
-    `escala` = proyección media (en valor absoluto) de las semillas base, para que todos los
-    ejes queden en la misma unidad: una semilla típica vale +-1."""
-
-    def __init__(self, nombre, d, vec, calibrar_pos=SEMILLAS_POS_BASE,
-                 calibrar_neg=SEMILLAS_NEG_BASE, info=None):
-        self.nombre, self.vec, self.info = nombre, vec, info or {}
-        self.d = unitario(np.asarray(d, dtype=float))
-        P = [vec(w) for w in calibrar_pos if vec(w) is not None]
-        N = [vec(w) for w in calibrar_neg if vec(w) is not None]
-        if np.mean([unitario(v) @ self.d for v in P]) < np.mean([unitario(v) @ self.d for v in N]):
-            self.d = -self.d                        # orientar: positivo hacia las semillas positivas
-        self.escala = float(np.mean([abs(unitario(v) @ self.d) for v in P + N]))
+    def __init__(self, vec, pos=SEMILLAS_POS_BASE, neg=SEMILLAS_NEG_BASE):
+        self.vec = vec
+        P = [unitario(vec(w)) for w in pos if vec(w) is not None]
+        N = [unitario(vec(w)) for w in neg if vec(w) is not None]
+        self.d = unitario(np.mean(P, axis=0) - np.mean(N, axis=0))
+        self.escala = float(np.mean([abs(v @ self.d) for v in P + N]))
         self._cache = {}
 
     def __call__(self, palabra):
@@ -152,53 +112,7 @@ class EjeSemantico:
         return self._cache[palabra]
 
 
-def eje_centroide(nombre, vec, pos, neg):
-    """d = media(P) - media(N).  Equivale a la idea original: similitud media con los
-    sinónimos positivos menos similitud media con los negativos."""
-    P = np.array([unitario(vec(w)) for w in pos if vec(w) is not None])
-    N = np.array([unitario(vec(w)) for w in neg if vec(w) is not None])
-    return EjeSemantico(nombre, P.mean(0) - N.mean(0), vec,
-                        info={"n_pos": len(P), "n_neg": len(N)})
-
-
-def eje_pca(nombre, vec, pos, neg, max_pares=5000, semilla=0):
-    """Primera componente principal de las diferencias p - n (todas las parejas posibles).
-    Se calcula con la SVD de la matriz de diferencias D (sin centrar): el primer vector
-    singular derecho es la dirección que mejor explica cómo cambia un vector al pasar de
-    una palabra negativa a una positiva."""
-    P = np.array([unitario(vec(w)) for w in pos if vec(w) is not None])
-    N = np.array([unitario(vec(w)) for w in neg if vec(w) is not None])
-    i, j = np.meshgrid(np.arange(len(P)), np.arange(len(N)), indexing="ij")
-    i, j = i.ravel(), j.ravel()
-    if len(i) > max_pares:
-        k = np.random.default_rng(semilla).choice(len(i), max_pares, replace=False)
-        i, j = i[k], j[k]
-    D = P[i] - N[j]
-    _, s, Vt = np.linalg.svd(D, full_matrices=False)
-    var1 = float(s[0] ** 2 / np.sum(s ** 2))
-    return EjeSemantico(nombre, Vt[0], vec,
-                        info={"n_pos": len(P), "n_neg": len(N), "n_pares": len(D),
-                              "varianza_pc1": var1})
-
-
-def eje_logistico(nombre, vec, palabras, etiquetas, C=1.0):
-    """Eje aprendido: regresión logística sobre los vectores de las palabras de opinión.
-    Etiqueta = 1 si la reseña tiene 4-5 estrellas y 0 si tiene 1-2 (invertida si la opinión
-    está negada). La dirección del eje es el vector de coeficientes w."""
-    from sklearn.linear_model import LogisticRegression
-    X, y = [], []
-    for w, e in zip(palabras, etiquetas):
-        v = vec(w)
-        if v is not None:
-            X.append(unitario(v)); y.append(e)
-    X, y = np.array(X), np.array(y)
-    modelo = LogisticRegression(C=C, class_weight="balanced", max_iter=2000).fit(X, y)
-    return EjeSemantico(nombre, modelo.coef_[0], vec,
-                        info={"n_entrenamiento": len(y), "exactitud_entrenamiento":
-                              float(modelo.score(X, y))})
-
-
-# ============================================================ 4. Extracción de opiniones
+# ============================================================ 3. Extracción de pares (centro, palabra de opinión)
 def _sujeto(verbo):
     for c in verbo.children:
         if c.dep_ in ("nsubj", "nsubjpass"):
@@ -292,55 +206,40 @@ def extraer_opiniones(doc, fuente="texto"):
     return salida
 
 
-# ============================================================ 5. La medida
-def puntuar(opiniones, polaridad, ids, tipos=("adjetivo",), peso_titulo=1.0,
-            peso_producto=1.0, alfa=0.0, tau=0.15):
-    """Puntuación por reseña.
-        v_i = (-1 si negada) * m_i * p(palabra_i)            recortado a [-1, 1]
-        S   = sum_i w_i v_i / (sum_i w_i + alfa)
-    w_i = peso_titulo (si viene del título) * peso_producto (si el aspecto es el producto).
-    Sólo cuentan palabras con |p| >= tau. Devuelve un DataFrame indexado por resena_id con
-    columnas S y n (número de opiniones); S es NaN si la reseña no tiene opiniones."""
-    d = opiniones[opiniones["tipo"].isin(tipos)]
-    p = d["palabra"].map(polaridad).astype(float)
-    ok = p.abs() >= tau
-    d, p = d[ok], p[ok]
-    v = (np.where(d["negada"], -1.0, 1.0) * d["intensidad"] * p).clip(-1, 1)
-    w = (np.where(d["fuente"] == "titulo", peso_titulo, 1.0) *
-         np.where(d["aspecto"] == PRODUCTO, peso_producto, 1.0))
-    g = (pd.DataFrame({"resena_id": d["resena_id"], "wv": w * v, "w": w})
-         .groupby("resena_id").agg(wv=("wv", "sum"), w=("w", "sum"), n=("w", "size")))
-    g["S"] = g["wv"] / (g["w"] + alfa)
-    return g[["S", "n"]].reindex(ids).assign(n=lambda x: x["n"].fillna(0).astype(int))
+# ============================================================ 4. Medidas
+def valores(opiniones, polaridad, tau=0.15):
+    """Añade p (polaridad), cuenta (|p| >= tau) y v = recorte((-1)^neg * m * p) a cada opinión."""
+    d = opiniones.copy()
+    d["p"] = d["palabra"].map(polaridad).astype(float)
+    d["cuenta"] = d["p"].abs() >= tau
+    d["v"] = (np.where(d["negada"], -1.0, 1.0) * d["intensidad"] * d["p"]).clip(-1, 1)
+    d.loc[~d["cuenta"], "v"] = np.nan
+    return d
 
 
-# ============================================================ 6. Explicar una reseña
-def explicar_resena(titulo, texto, nlp, eje, tau=0.15, peso_titulo=2.0, peso_producto=1.5, alfa=1.0):
-    """Desglose completo de una reseña: cada opinión con p, v, w y la puntuación S en las
-    configuraciones A (adjetivos, promedio), B (+ verbos y adverbios) y C (+ pesos y contracción).
+def puntuar(opiniones, polaridad, ids, tau=0.15):
+    """Puntuación de cada reseña: S = promedio de los valores v de sus opiniones (sólo |p| >= tau).
+    Devuelve un DataFrame indexado por resena_id con S y n (número de opiniones);
+    S es NaN si la reseña no tiene opiniones."""
+    d = valores(opiniones, polaridad, tau)
+    d = d[d["cuenta"]]
+    g = d.groupby("resena_id").agg(S=("v", "mean"), n=("v", "size"))
+    return g.reindex(ids).assign(n=lambda x: x["n"].fillna(0).astype(int))
+
+
+def explicar_resena(titulo, texto, nlp, polaridad, tau=0.15):
+    """Desglose de una reseña cualquiera: cada opinión con su centro, p, m, v, y la puntuación S.
 
     Ejemplo:
-        tabla, S = explicar_resena("Great machine", "The machine is quiet. I love it.", nlp, eje)
+        tabla, S = explicar_resena("Great taste, poor quality", "The water is clean.", nlp, polaridad)
     """
     filas = []
     for fuente, t in (("titulo", titulo), ("texto", texto)):
         if t:
             filas += extraer_opiniones(nlp(normalizar(t)), fuente)
+    columnas = ["fuente", "oracion", "aspecto", "palabra", "tipo", "negada", "intensidad", "p", "cuenta", "v"]
     if not filas:
-        columnas = ["fuente", "oracion", "aspecto", "palabra", "tipo", "negada", "intensidad", "p", "cuenta", "v", "w"]
-        return pd.DataFrame(columns=columnas), {"A": np.nan, "B": np.nan, "C": np.nan}
-    d = pd.DataFrame(filas)
-    d["p"] = d["palabra"].map(eje).astype(float)
-    d["cuenta"] = d["p"].abs() >= tau
-    d["v"] = (np.where(d["negada"], -1.0, 1.0) * d["intensidad"] * d["p"]).clip(-1, 1)
-    d["w"] = (np.where(d["fuente"] == "titulo", peso_titulo, 1.0) *
-              np.where(d["aspecto"] == PRODUCTO, peso_producto, 1.0))
-    d.loc[~d["cuenta"], "v"] = np.nan
-    d["resena_id"] = 0
-    S = {}
-    for c, cfg in {"A": dict(tipos=("adjetivo",)),
-                   "B": dict(tipos=("adjetivo", "verbo", "adverbio")),
-                   "C": dict(tipos=("adjetivo", "verbo", "adverbio"), peso_titulo=peso_titulo,
-                             peso_producto=peso_producto, alfa=alfa)}.items():
-        S[c] = float(puntuar(d, eje, [0], tau=tau, **cfg)["S"].iloc[0])
-    return d.drop(columns="resena_id"), S
+        return pd.DataFrame(columns=columnas), np.nan
+    d = valores(pd.DataFrame(filas), polaridad, tau)
+    S = d.loc[d["cuenta"], "v"].mean() if d["cuenta"].any() else np.nan
+    return d[columnas], float(S)
