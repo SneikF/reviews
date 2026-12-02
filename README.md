@@ -5,7 +5,7 @@ Proyecto de **Análisis de Bases de Datos** (Universidad Nacional de Colombia, 2
 Juan David Güiza Niño · Juan Sebastián Ochoa Cicua · Deivy Alejandro Patarroyo Ramos · Esneider Fabián Sierra Alba
 
 **Idea:** cada oración tiene un *centro* (el aspecto del que se habla) y palabras de opinión conectadas a él.
-Cada palabra recibe una polaridad entre −1 y 1 (similaridad coseno con dos listas de diez semillas), que se
+Cada palabra recibe una polaridad entre −1 y 1 (similaridad coseno con dos listas de veinte semillas), que se
 ajusta por negación e intensidad. Con esos valores se obtienen medidas por opinión, por reseña, por aspecto y
 por producto, guardadas en una base de datos SQLite y consultadas con SQL.
 
@@ -14,9 +14,10 @@ por producto, guardadas en una base de datos SQLite y consultadas con SQL.
 | Ruta | Contenido |
 |---|---|
 | `paper/sentiData_projecto.typ` | Artículo del proyecto (Typst) |
-| `paper/figuras/escudo_unal.jpg` | Escudo de la universidad |
+| `paper/figuras/` | Escudo y árbol de dependencias del ejemplo (`arbol_ejemplo.svg`, generado por `arbol_ejemplo.py`) |
+| `paper/resultados.json` | Todas las cifras que muestra el artículo (lo escribe la sección 10 del cuaderno) |
 | `notebooks/02_sentimiento_aspectos.ipynb` | Cuaderno: datos, base de datos, opiniones, medidas y comparación con las estrellas |
-| `src/nucleo.py` | Reglas del modelo y colecciones de palabras |
+| `src/nucleo.py` | Reglas del modelo y colecciones de palabras (entre ellas, las 20 + 20 semillas) |
 | `datos/` | Base de datos SQLite y muestra de reseñas (se generan; no se suben a git) |
 | `references/kdd04-revSummary.pdf` | Hu y Liu (2004), referencia principal |
 

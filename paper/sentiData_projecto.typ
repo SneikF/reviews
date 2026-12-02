@@ -84,7 +84,7 @@ Esneider Fabián Sierra Alba
 #v(0.4em)
 #block(fill: luma(244), stroke: 0.5pt + luma(170), inset: 8pt, radius: 2pt, width: 100%)[
   #set text(size: 10pt)
-  *Resumen.* Una reseña de Amazon combina unas estrellas con un texto. Las estrellas dicen _cuánto_ le gustó el producto al cliente, pero no _qué_ le gustó. Proponemos descomponer el texto en oraciones, encontrar en cada una el centro (aquello de lo que se habla) y las palabras de opinión conectadas a él, y darle a cada palabra un valor entre $-1$ y $1$. Con esos valores se obtienen medidas por opinión, por reseña, por aspecto y por producto, que se guardan en una base de datos y se consultan con SQL. Sobre 1 498 reseñas de 5 productos, la medida de la reseña crece con las estrellas y acierta el signo en el 94 % de las reseñas positivas, pero sólo en el 52 % de las negativas.
+  *Resumen.* Una reseña de Amazon combina unas estrellas con un texto. Las estrellas dicen _cuánto_ le gustó el producto al cliente, pero no _qué_ le gustó. Proponemos descomponer el texto en oraciones, encontrar en cada una el centro (aquello de lo que se habla) y las palabras de opinión conectadas a él, y darle a cada palabra un valor entre $-1$ y $1$. Con esos valores se obtienen medidas por opinión, por reseña, por aspecto y por producto, que se guardan en una base de datos y se consultan con SQL. Sobre 1 498 reseñas de 5 productos, la medida de la reseña crece con las estrellas y acierta el signo en el 96 % de las reseñas positivas, pero sólo en el 47 % de las negativas.
 ]
 
 // =====================================================================
@@ -136,7 +136,7 @@ El título y el texto se procesan por separado, porque el título es una unidad 
 - obtiene su forma base (_works_ → _work_, _best_ → _good_);
 - la conecta con la palabra de la que depende, con una etiqueta que dice qué papel cumple.
 
-Estas conexiones forman un árbol: en cada oración hay una palabra principal, normalmente el verbo, de la que dependen todas las demás. Por eso la división en oraciones sale del mismo análisis: una oración termina donde termina su árbol. El punto ayuda, pero no basta (_Mr. Smith_ no corta la oración, y una reseña sin puntos sí puede tener varias).
+Estas conexiones forman lo que en lingüística se llama un *árbol de dependencias*: en cada oración hay una palabra principal, normalmente el verbo, de la que dependen todas las demás. Por eso la división en oraciones sale del mismo análisis: una oración termina donde termina su árbol. El punto ayuda, pero no basta (_Mr. Smith_ no corta la oración, y una reseña sin puntos sí puede tener varias).
 
 #ejemplo[la reseña dividida en oraciones][
   El texto tiene cuatro oraciones; con el título son cinco unidades:
@@ -149,8 +149,8 @@ Estas conexiones forman un árbol: en cada oración hay una palabra principal, n
   ))
 ]
 
-== El árbol de una oración
-Sólo necesitamos unas pocas etiquetas del árbol:
+== El árbol de dependencias de una oración
+Sólo necesitamos unas pocas etiquetas del árbol de dependencias:
 
 #figure(kind: table,
   tabla((auto, 1fr, auto), (left, left, left),
@@ -165,7 +165,7 @@ Sólo necesitamos unas pocas etiquetas del árbol:
   caption: [Etiquetas del árbol que usa el modelo. La flecha va de la palabra a la palabra de la que depende.],
 ) <tab-etiquetas>
 
-#ejemplo[el árbol de la oración 2 (primera parte)][
+#ejemplo[el árbol de dependencias de la oración 2 (primera parte)][
   _The installation was very easy_:
   #align(center, tabla((auto, auto, auto, auto), (left, left, left, left),
     ([Palabra], [Clase], [Depende de], [Etiqueta]),
@@ -186,7 +186,7 @@ Sólo necesitamos unas pocas etiquetas del árbol:
 En la @fig-arbol, las palabras conservan su orden en la oración y cada panel muestra una de las reglas de la @sec-opinion: (a) adjetivos pegados a un sustantivo (`amod`); (b) un adjetivo que completa al verbo (`acomp`) con su intensificador, y un verbo con su adverbio; (c) adjetivos coordinados (`conj`); (d) la negación (`neg`). Es el análisis que se espera para estas oraciones; la sección 8 del cuaderno muestra el árbol que produce spaCy para cada una.
 
 == Qué es el centro
-El centro de una opinión es el sustantivo del que habla esa opinión, es decir, el aspecto del producto que se está evaluando. En el árbol se encuentra así (los recuadros azules de la @fig-arbol):
+El centro de una opinión es el sustantivo del que habla esa opinión, es decir, el aspecto del producto que se está evaluando. En el árbol de dependencias se encuentra así (los recuadros azules de la @fig-arbol):
 - si el adjetivo está pegado a un sustantivo (`amod`), el centro es ese sustantivo: _great taste_ #sym.arrow _taste_;
 - si el adjetivo completa a un verbo (`acomp`), el centro es el sujeto de ese verbo: _the installation was easy_ #sym.arrow _installation_;
 - si la opinión es un verbo o un adverbio, el centro es el sujeto del verbo: _it works perfectly_ #sym.arrow _it_.
@@ -256,33 +256,33 @@ Las palabras como _very_ o _slightly_ no expresan una opinión por sí mismas, p
   caption: [Intensificadores y su factor $m$ (sin intensificador, $m = 1$).],
 ) <tab-intensidad>
 
-Los valores mayores que 1 refuerzan la opinión y los menores que 1 la atenúan. Como el valor final debe quedar entre $-1$ y $1$, se recorta: _very nice_ daría $"1,5" times "0,99" approx "1,49"$ y queda en 1.
+Los valores mayores que 1 refuerzan la opinión y los menores que 1 la atenúan. Como el valor final debe quedar entre $-1$ y $1$, un resultado mayor que 1 se deja en 1 y uno menor que $-1$ se deja en $-1$: _very nice_ daría $"1,5" times "0,99" approx "1,49"$ y queda en 1.
 
 #ejemplo[intensidad en la reseña][
   Sólo _easy_ tiene intensificador (_very_), así que su $m$ es 1,5; las demás opiniones tienen $m = 1$.
 ]
 
 // =====================================================================
-= La polaridad de cada palabra
+= La polaridad de cada palabra <sec-polaridad>
 
 La polaridad $p(a)$ de una palabra $a$ es un número entre $-1$ y $1$ que dice cuán positiva o negativa es: cerca de $1$ para _excellent_, cerca de $-1$ para _awful_ y cerca de 0 para palabras que sólo describen, como _cheap_ o _black_. Es la pieza que convierte las palabras en números.
 
 Para calcularla se usan vectores de palabras: spaCy representa cada palabra con un vector de 300 números, construido de modo que las palabras que se usan en contextos parecidos tienen vectores parecidos. La cercanía entre dos palabras se mide con la similaridad coseno,
 $ cos(a, b) = (a dot b) / (norm(a) norm(b)), $
-que vale 1 si los vectores apuntan en la misma dirección y 0 si no tienen relación. Siguiendo a Turney #cit(2), comparamos cada palabra con dos listas de diez palabras de signo conocido, las semillas:
-- positivas $P$: _good, great, excellent, perfect, amazing, awesome, wonderful, nice, fantastic, superb_;
-- negativas $N$: _bad, terrible, awful, poor, horrible, useless, worthless, disappointing, mediocre, lousy_.
+que vale 1 si los vectores apuntan en la misma dirección y 0 si no tienen relación. Siguiendo a Turney #cit(2), comparamos cada palabra con dos listas de veinte palabras de signo conocido, las semillas:
+- positivas $P$: _good, great, excellent, perfect, amazing, awesome, wonderful, nice, fantastic, superb, outstanding, brilliant, terrific, fabulous, marvelous, lovely, pleasant, impressive, exceptional, incredible_;
+- negativas $N$: _bad, terrible, awful, poor, horrible, useless, worthless, disappointing, mediocre, lousy, dreadful, pathetic, atrocious, abysmal, appalling, shoddy, inferior, unpleasant, miserable, crappy_.
 
 La polaridad es la similaridad media con las positivas menos la similaridad media con las negativas,
-$ p(a) = 1 / c (1/10 sum_(s in P) cos(a, s) - 1/10 sum_(s in N) cos(a, s)), $
-donde $c$ es una constante que ajusta la escala para que una semilla típica valga $plus.minus 1$ (el resultado se recorta a $[-1, 1]$). Una palabra que se parece más a las positivas que a las negativas tiene polaridad positiva. Las palabras con $abs(p(a)) < "0,15"$ se consideran descriptivas y no cuentan como opinión.
+$ p(a) = 1 / c (1/20 sum_(s in P) cos(a, s) - 1/20 sum_(s in N) cos(a, s)), $
+donde $c$ es una constante que ajusta la escala para que una semilla típica valga $plus.minus 1$ (si el resultado pasa de 1 o baja de $-1$, se deja en 1 o en $-1$). Una palabra que se parece más a las positivas que a las negativas tiene polaridad positiva. Las palabras con $abs(p(a)) < "0,15"$ se consideran descriptivas y no cuentan como opinión. El número de semillas es una elección del modelo: con más o menos semillas el método es el mismo y sólo cambian los valores de las polaridades.
 
 #ejemplo[las polaridades de la reseña][
   #align(center, tabla((auto, auto, auto, auto, auto, auto, auto, auto), (center,) * 8,
     ([_great_], [_poor_], [_easy_], [_work_], [_perfectly_], [_clean_], [_fresh_], [_durable_]),
-    [1,000], [$-$0,755], [0,648], [0,452], [0,633], [0,462], [0,642], [0,517],
+    [1,000], [$-$0,713], [0,641], [0,467], [0,655], [0,453], [0,700], [0,536],
   ))
-  _great_ y _poor_ son semillas y quedan cerca de los extremos. Todas pasan el umbral de 0,15; en cambio, _cheap_ (0,078) no pasaría.
+  _great_ y _poor_ son semillas y quedan cerca de los extremos. Todas pasan el umbral de 0,15; en cambio, _cheap_ (0,055) no pasaría.
 ]
 
 // =====================================================================
@@ -291,7 +291,8 @@ donde $c$ es una constante que ajusta la escala para que una semilla típica val
 Con el centro, la polaridad, la negación y la intensidad, obtenemos cuatro medidas.
 
 *1. Valor de cada opinión.* Para la opinión $i$, con palabra $a_i$, factor de intensidad $m_i$ y $"neg"_i = 1$ si está negada (0 si no):
-$ v_i = "recorte"_([-1, 1]) ( (-1)^("neg"_i) dot m_i dot p(a_i) ). $
+$ v_i = max(-1, min(1, (-1)^("neg"_i) dot m_i dot p(a_i))). $
+Las funciones $max$ y $min$ dejan el valor entre $-1$ y $1$: un resultado mayor que 1 queda en 1 y uno menor que $-1$ queda en $-1$. Sólo ocurre con intensificadores, como en _very nice_.
 
 *2. Puntuación de la reseña.* El promedio de los valores de sus $n$ opiniones:
 $ S = 1/n sum_(i=1)^n v_i, quad S in [-1, 1]. $
@@ -320,16 +321,16 @@ Como comprobación, $overline(S) = 0$ (neutral) da 3 estrellas, la mitad de la e
   #align(center, tabla((auto, auto, auto, auto, auto, auto), (left, left, right, right, center, right),
     ([Centro], [Palabra], [$p$], [$m$], [Negada], [$v$]),
     [_taste_], [_great_], [1,000], [1], [no], [1,000],
-    [_quality_], [_poor_], [$-$0,755], [1], [no], [$-$0,755],
-    [_installation_], [_easy_], [0,648], [1,5], [no], [0,972],
-    prod, [_work_], [0,452], [1], [no], [0,452],
-    prod, [_perfectly_], [0,633], [1], [no], [0,633],
-    [_water_], [_clean_], [0,462], [1], [no], [0,462],
-    [_water_], [_fresh_], [0,642], [1], [no], [0,642],
-    prod, [_durable_], [0,517], [1], [sí], [$-$0,517],
+    [_quality_], [_poor_], [$-$0,713], [1], [no], [$-$0,713],
+    [_installation_], [_easy_], [0,641], [1,5], [no], [0,962],
+    prod, [_work_], [0,467], [1], [no], [0,467],
+    prod, [_perfectly_], [0,655], [1], [no], [0,655],
+    [_water_], [_clean_], [0,453], [1], [no], [0,453],
+    [_water_], [_fresh_], [0,700], [1], [no], [0,700],
+    prod, [_durable_], [0,536], [1], [sí], [$-$0,536],
   ))
-  *Reseña:* $S = "2,889" \/ 8 = "0,361"$, es decir, $hat(r) = 3 + 2 dot "0,361" approx "3,7"$ estrellas: una reseña positiva con reservas. \
-  *Aspectos:* _taste_ 1,00; _installation_ 0,97; _water_ $("0,462" + "0,642") \/ 2 = "0,55"$; #prod $("0,452" + "0,633" - "0,517") \/ 3 = "0,19"$; _quality_ $-"0,76"$. \
+  *Reseña:* $S = "2,988" \/ 8 = "0,374"$, es decir, $hat(r) = 3 + 2 dot "0,374" approx "3,7"$ estrellas: una reseña positiva con reservas. \
+  *Aspectos:* _taste_ 1,00; _installation_ 0,96; _water_ $("0,453" + "0,700") \/ 2 = "0,58"$; #prod $("0,467" + "0,655" - "0,536") \/ 3 = "0,20"$; _quality_ $-"0,71"$. \
   Las medidas por aspecto dicen lo que la cifra global no dice: el cliente está contento con el sabor, el agua y la instalación, y se queja de la calidad y la duración del filtro.
 ]
 
@@ -341,7 +342,7 @@ Además del analizador, el modelo usa varias listas de palabras fijas. Son las q
 #figure(kind: table,
   tabla((auto, auto, 1fr, auto), (left, right, left, left),
     ([Colección], [Palabras], [Ejemplos], [Uso]),
-    [Semillas positivas y negativas], [10 + 10], [_good, great, excellent_ / _bad, terrible, poor_], [calcular la polaridad],
+    [Semillas positivas y negativas], [20 + 20], [_good, great, excellent_ / _bad, terrible, poor_], [calcular la polaridad],
     [Negaciones], [5], [_not, n't, never, no, hardly_], [cambiar el signo],
     [Intensificadores], [15], [_very, extremely, slightly_ (@tab-intensidad)], [multiplicar el valor],
     [Pronombres del producto], [7], [_it, this, that, they, these, those, one_], [centro #prod],
@@ -380,11 +381,11 @@ GROUP BY o.resena_id;
 La medida por aspecto es la misma consulta agrupada por producto y centro en lugar de por reseña.
 
 // =====================================================================
-= Comparación con las estrellas
+= Comparación con las estrellas <sec-comparacion>
 
-Nadie ha marcado a mano cuáles opiniones son positivas, así que la única referencia disponible son las estrellas que cada persona le puso a su reseña. Si nuestras medidas son acertadas, deberían ir de la mano con ellas. Las cifras de esta sección se calculan sobre las 1 213 reseñas (81 %) que tienen al menos una opinión.
+Nadie ha marcado a mano cuáles opiniones son positivas, así que la única referencia disponible son las estrellas que cada persona le puso a su reseña. Si nuestras medidas son acertadas, deberían ir de la mano con ellas. Las cifras de esta sección se calculan sobre las 1 220 reseñas (81 %) que tienen al menos una opinión.
 
-*Por estrellas.* La puntuación mediana crece con las estrellas (@tab-estrellas) y la correlación entre $S$ y las estrellas es 0,54. Las reseñas positivas se reconocen bien: el 94 % de las de 4 y 5 estrellas tiene $S > 0$. Las negativas no tanto: sólo el 52 % de las de 1 y 2 estrellas tiene $S < 0$.
+*Por estrellas.* La puntuación mediana crece con las estrellas (@tab-estrellas) y la correlación entre $S$ y las estrellas es 0,54. Las reseñas positivas se reconocen bien: el 96 % de las de 4 y 5 estrellas tiene $S > 0$. Las negativas no tanto: sólo el 47 % de las de 1 y 2 estrellas tiene $S < 0$.
 
 #figure(kind: table,
   tabla((auto, auto, auto, auto), (center, right, right, right),
@@ -447,7 +448,7 @@ Nadie ha marcado a mano cuáles opiniones son positivas, así que la única refe
 // =====================================================================
 = Conclusiones
 
-Descomponer cada oración en un centro y sus palabras de opinión permite pasar de una cifra global a medidas por aspecto: en los filtros de nevera, el precio es positivo y las quejas se concentran en el funcionamiento. La polaridad de cada palabra se obtiene sin anotar datos, comparándola con dos listas de diez semillas, y la negación y la intensidad ajustan su signo y su fuerza. Guardar las opiniones en una base de datos permite calcular todas las medidas con SQL sin volver a procesar el texto. La medida va de la mano con las estrellas en las reseñas positivas, pero reconoce sólo la mitad de las negativas; mejorar las reglas para las frases de hechos y validar con opiniones marcadas a mano son los siguientes pasos.
+Descomponer cada oración en un centro y sus palabras de opinión permite pasar de una cifra global a medidas por aspecto: en los filtros de nevera, el precio es positivo y las quejas se concentran en el funcionamiento. La polaridad de cada palabra se obtiene sin anotar datos, comparándola con dos listas de veinte semillas, y la negación y la intensidad ajustan su signo y su fuerza. Guardar las opiniones en una base de datos permite calcular todas las medidas con SQL sin volver a procesar el texto. La medida va de la mano con las estrellas en las reseñas positivas, pero reconoce sólo la mitad de las negativas; mejorar las reglas para las frases de hechos y validar con opiniones marcadas a mano son los siguientes pasos.
 
 // =====================================================================
 #heading(numbering: none)[Referencias]

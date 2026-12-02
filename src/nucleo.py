@@ -43,11 +43,17 @@ def comprobar_vectores(vec):
 
 
 # ============================================================ 1. Colecciones de palabras
-# Semillas: diez palabras positivas y diez negativas de signo conocido (sección 6 del artículo)
-SEMILLAS_POS_BASE = ["good", "great", "excellent", "perfect", "amazing", "awesome",
-                     "wonderful", "nice", "fantastic", "superb"]
-SEMILLAS_NEG_BASE = ["bad", "terrible", "awful", "poor", "horrible", "useless",
-                     "worthless", "disappointing", "mediocre", "lousy"]
+# Semillas: veinte palabras positivas y veinte negativas de signo conocido (sección 6 del artículo)
+# Adjetivos generales de opinión, ninguno propio de electrodomésticos. El número es arbitrario:
+# agregar o quitar semillas sólo cambia los valores de las polaridades, no el método.
+SEMILLAS_POS = ["good", "great", "excellent", "perfect", "amazing", "awesome",
+                "wonderful", "nice", "fantastic", "superb",
+                "outstanding", "brilliant", "terrific", "fabulous", "marvelous",
+                "lovely", "pleasant", "impressive", "exceptional", "incredible"]
+SEMILLAS_NEG = ["bad", "terrible", "awful", "poor", "horrible", "useless",
+                "worthless", "disappointing", "mediocre", "lousy",
+                "dreadful", "pathetic", "atrocious", "abysmal", "appalling",
+                "shoddy", "inferior", "unpleasant", "miserable", "crappy"]
 # Intensificadores y su factor m (sección 5)
 INTENSIFICADORES = {"very": 1.5, "really": 1.5, "extremely": 2.0, "super": 1.5,
                     "so": 1.3, "incredibly": 2.0, "absolutely": 1.8, "totally": 1.5,
@@ -96,7 +102,7 @@ class Polaridad:
     similaridad media con las negativas. `escala` = valor absoluto medio de las semillas, para
     que una semilla típica valga +-1."""
 
-    def __init__(self, vec, pos=SEMILLAS_POS_BASE, neg=SEMILLAS_NEG_BASE):
+    def __init__(self, vec, pos=SEMILLAS_POS, neg=SEMILLAS_NEG):
         self.vec = vec
         P = [unitario(vec(w)) for w in pos if vec(w) is not None]
         N = [unitario(vec(w)) for w in neg if vec(w) is not None]

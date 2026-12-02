@@ -1,0 +1,171 @@
+{
+  "pendiente": false,
+  "tau": 0.15,
+  "semillas_extra_pos": [
+    "outstanding",
+    "brilliant",
+    "terrific",
+    "fabulous",
+    "marvelous",
+    "lovely",
+    "pleasant",
+    "impressive",
+    "exceptional",
+    "incredible"
+  ],
+  "semillas_extra_neg": [
+    "dreadful",
+    "pathetic",
+    "atrocious",
+    "abysmal",
+    "appalling",
+    "shoddy",
+    "inferior",
+    "unpleasant",
+    "miserable",
+    "crappy"
+  ],
+  "conjuntos": {
+    "base_10": {
+      "cobertura": 0.8097463284379173,
+      "correlacion": 0.5374146204682669,
+      "acierto_pos": 0.9438877755511023,
+      "acierto_neg": 0.5192307692307693,
+      "ejemplo_S": 0.36116844415664673,
+      "polaridades": {
+        "great": 1.0,
+        "poor": -0.755,
+        "easy": 0.648,
+        "work": 0.452,
+        "perfectly": 0.633,
+        "clean": 0.462,
+        "fresh": 0.642,
+        "durable": 0.517,
+        "cheap": 0.078
+      },
+      "orden_productos": [
+        "P3",
+        "P5",
+        "P2",
+        "P1",
+        "P4"
+      ],
+      "filter": {
+        "P1": 0.25,
+        "P3": 0.59,
+        "P4": 0.24,
+        "P5": 0.38
+      },
+      "price": {
+        "P1": 0.55,
+        "P2": 0.91,
+        "P3": 0.77,
+        "P4": 0.45,
+        "P5": 0.71
+      },
+      "lexico_acuerdo": 0.8949416342412452,
+      "lexico_auc": 0.9674125703105894,
+      "lexico_n": 257
+    },
+    "doble_20": {
+      "cobertura": 0.8144192256341789,
+      "correlacion": 0.5372541886613085,
+      "acierto_pos": 0.9611940298507463,
+      "acierto_neg": 0.46835443037974683,
+      "ejemplo_S": 0.37354810908436775,
+      "polaridades": {
+        "great": 1.0,
+        "poor": -0.713,
+        "easy": 0.641,
+        "work": 0.467,
+        "perfectly": 0.655,
+        "clean": 0.453,
+        "fresh": 0.7,
+        "durable": 0.536,
+        "cheap": 0.055
+      },
+      "orden_productos": [
+        "P3",
+        "P5",
+        "P2",
+        "P1",
+        "P4"
+      ],
+      "filter": {
+        "P1": 0.28,
+        "P3": 0.65,
+        "P4": 0.28,
+        "P5": 0.39
+      },
+      "price": {
+        "P1": 0.56,
+        "P2": 0.91,
+        "P3": 0.76,
+        "P4": 0.47,
+        "P5": 0.68
+      },
+      "lexico_acuerdo": 0.9105058365758755,
+      "lexico_auc": 0.9691856199559794,
+      "lexico_n": 257
+    },
+    "nuevas_10": {
+      "cobertura": 0.822429906542056,
+      "correlacion": 0.5058327391011732,
+      "acierto_pos": 0.9636898920510304,
+      "acierto_neg": 0.4129032258064516,
+      "ejemplo_S": 0.36307891085743904,
+      "polaridades": {
+        "great": 1.0,
+        "poor": -0.612,
+        "easy": 0.577,
+        "work": 0.44,
+        "perfectly": 0.618,
+        "clean": 0.406,
+        "fresh": 0.693,
+        "durable": 0.506,
+        "cheap": 0.029
+      },
+      "orden_productos": [
+        "P3",
+        "P5",
+        "P2",
+        "P1",
+        "P4"
+      ],
+      "filter": {
+        "P1": 0.3,
+        "P3": 0.63,
+        "P4": 0.3,
+        "P5": 0.39
+      },
+      "price": {
+        "P1": 0.56,
+        "P2": 0.89,
+        "P3": 0.73,
+        "P4": 0.46,
+        "P5": 0.6
+      },
+      "lexico_acuerdo": 0.9105058365758755,
+      "lexico_auc": 0.9685742235265346,
+      "lexico_n": 257
+    }
+  },
+  "cambios": {
+    "doble_20": {
+      "correlacion_con_base": 0.9938350722829232,
+      "cambio_medio": 0.03999343674349132,
+      "cambian_de_signo": 52,
+      "dejan_de_contar": 38,
+      "empiezan_a_contar": 44,
+      "palabras": 841
+    },
+    "nuevas_10": {
+      "correlacion_con_base": 0.976307176077625,
+      "cambio_medio": 0.07631409502221109,
+      "cambian_de_signo": 95,
+      "dejan_de_contar": 70,
+      "empiezan_a_contar": 64,
+      "palabras": 841
+    }
+  }
+}

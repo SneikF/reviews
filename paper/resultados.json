@@ -1,0 +1,422 @@
+{
+  "semillas": {
+    "positivas": [
+      "good",
+      "great",
+      "excellent",
+      "perfect",
+      "amazing",
+      "awesome",
+      "wonderful",
+      "nice",
+      "fantastic",
+      "superb",
+      "outstanding",
+      "brilliant",
+      "terrific",
+      "fabulous",
+      "marvelous",
+      "lovely",
+      "pleasant",
+      "impressive",
+      "exceptional",
+      "incredible"
+    ],
+    "negativas": [
+      "bad",
+      "terrible",
+      "awful",
+      "poor",
+      "horrible",
+      "useless",
+      "worthless",
+      "disappointing",
+      "mediocre",
+      "lousy",
+      "dreadful",
+      "pathetic",
+      "atrocious",
+      "abysmal",
+      "appalling",
+      "shoddy",
+      "inferior",
+      "unpleasant",
+      "miserable",
+      "crappy"
+    ]
+  },
+  "tau": 0.15,
+  "resenas": 1498,
+  "ejemplo": {
+    "S": 0.37354810908436775,
+    "estrellas_estimadas": 3.7470962181687355,
+    "opiniones": [
+      {
+        "fuente": "titulo",
+        "oracion": 0,
+        "aspecto": "taste",
+        "palabra": "great",
+        "tipo": "adjetivo",
+        "negada": false,
+        "intensidad": 1.0,
+        "p": 1.0,
+        "v": 1.0
+      },
+      {
+        "fuente": "titulo",
+        "oracion": 0,
+        "aspecto": "quality",
+        "palabra": "poor",
+        "tipo": "adjetivo",
+        "negada": false,
+        "intensidad": 1.0,
+        "p": -0.713,
+        "v": -0.713
+      },
+      {
+        "fuente": "texto",
+        "oracion": 1,
+        "aspecto": "installation",
+        "palabra": "easy",
+        "tipo": "adjetivo",
+        "negada": false,
+        "intensidad": 1.5,
+        "p": 0.641,
+        "v": 0.961
+      },
+      {
+        "fuente": "texto",
+        "oracion": 1,
+        "aspecto": "<producto>",
+        "palabra": "work",
+        "tipo": "verbo",
+        "negada": false,
+        "intensidad": 1.0,
+        "p": 0.467,
+        "v": 0.467
+      },
+      {
+        "fuente": "texto",
+        "oracion": 1,
+        "aspecto": "<producto>",
+        "palabra": "perfectly",
+        "tipo": "adverbio",
+        "negada": false,
+        "intensidad": 1.0,
+        "p": 0.655,
+        "v": 0.655
+      },
+      {
+        "fuente": "texto",
+        "oracion": 2,
+        "aspecto": "water",
+        "palabra": "clean",
+        "tipo": "adjetivo",
+        "negada": false,
+        "intensidad": 1.0,
+        "p": 0.453,
+        "v": 0.453
+      },
+      {
+        "fuente": "texto",
+        "oracion": 2,
+        "aspecto": "water",
+        "palabra": "fresh",
+        "tipo": "adjetivo",
+        "negada": false,
+        "intensidad": 1.0,
+        "p": 0.7,
+        "v": 0.7
+      },
+      {
+        "fuente": "texto",
+        "oracion": 3,
+        "aspecto": "<producto>",
+        "palabra": "durable",
+        "tipo": "adjetivo",
+        "negada": true,
+        "intensidad": 1.0,
+        "p": 0.536,
+        "v": -0.536
+      }
+    ],
+    "aspectos": {
+      "<producto>": 0.196,
+      "installation": 0.961,
+      "quality": -0.713,
+      "taste": 1.0,
+      "water": 0.577
+    },
+    "polaridades": {
+      "great": 1.0,
+      "poor": -0.7129154205322266,
+      "easy": 0.6405518054962158,
+      "work": 0.46739766001701355,
+      "perfectly": 0.6552878022193909,
+      "clean": 0.453197181224823,
+      "fresh": 0.7003283500671387,
+      "durable": 0.5357384085655212,
+      "cheap": 0.05514148995280266
+    }
+  },
+  "colecciones": {
+    "opiniones": 5075,
+    "por_tipo": {
+      "verbo": 2391,
+      "adjetivo": 2345,
+      "adverbio": 339
+    },
+    "centros": 470,
+    "negadas": 204,
+    "con_intensificador": 187
+  },
+  "cobertura": 0.8144192256341789,
+  "resenas_con_opiniones": 1220,
+  "correlacion": 0.5372541886613093,
+  "acierto_positivas": 0.9611940298507463,
+  "acierto_negativas": 0.46835443037974683,
+  "por_estrellas": [
+    {
+      "estrellas": 1.0,
+      "resenas": 129,
+      "mediana": -0.008274242281913757,
+      "con_S_negativa": 0.5116279069767442
+    },
+    {
+      "estrellas": 2.0,
+      "resenas": 29,
+      "mediana": 0.1648279329140981,
+      "con_S_negativa": 0.27586206896551724
+    },
+    {
+      "estrellas": 3.0,
+      "resenas": 57,
+      "mediana": 0.2219289019703865,
+      "con_S_negativa": 0.3157894736842105
+    },
+    {
+      "estrellas": 4.0,
+      "resenas": 104,
+      "mediana": 0.4363414769371351,
+      "con_S_negativa": 0.0673076923076923
+    },
+    {
+      "estrellas": 5.0,
+      "resenas": 901,
+      "mediana": 0.559697337448597,
+      "con_S_negativa": 0.03551609322974473
+    }
+  ],
+  "por_producto": [
+    {
+      "id_corto": "P3",
+      "tienda": "K&J",
+      "resenas": 262,
+      "estrellas": 4.86,
+      "S_media": 0.624,
+      "estrellas_estimadas": 4.25
+    },
+    {
+      "id_corto": "P2",
+      "tienda": "Linda's Essentials",
+      "resenas": 258,
+      "estrellas": 4.44,
+      "S_media": 0.423,
+      "estrellas_estimadas": 3.85
+    },
+    {
+      "id_corto": "P5",
+      "tienda": "Frigidaire",
+      "resenas": 227,
+      "estrellas": 4.43,
+      "S_media": 0.477,
+      "estrellas_estimadas": 3.95
+    },
+    {
+      "id_corto": "P1",
+      "tienda": "EveryDrop by Whirlpool",
+      "resenas": 247,
+      "estrellas": 3.93,
+      "S_media": 0.386,
+      "estrellas_estimadas": 3.77
+    },
+    {
+      "id_corto": "P4",
+      "tienda": "GE",
+      "resenas": 226,
+      "estrellas": 3.92,
+      "S_media": 0.314,
+      "estrellas_estimadas": 3.63
+    }
+  ],
+  "aspectos": [
+    {
+      "id_corto": "P1",
+      "aspecto": "filter",
+      "menciones": 96,
+      "positivas": 68,
+      "negativas": 28,
+      "valor_medio": 0.28
+    },
+    {
+      "id_corto": "P1",
+      "aspecto": "water",
+      "menciones": 57,
+      "positivas": 41,
+      "negativas": 16,
+      "valor_medio": 0.21
+    },
+    {
+      "id_corto": "P1",
+      "aspecto": "price",
+      "menciones": 23,
+      "positivas": 21,
+      "negativas": 2,
+      "valor_medio": 0.56
+    },
+    {
+      "id_corto": "P1",
+      "aspecto": "one",
+      "menciones": 22,
+      "positivas": 19,
+      "negativas": 3,
+      "valor_medio": 0.29
+    },
+    {
+      "id_corto": "P2",
+      "aspecto": "gap",
+      "menciones": 41,
+      "positivas": 34,
+      "negativas": 7,
+      "valor_medio": 0.22
+    },
+    {
+      "id_corto": "P2",
+      "aspecto": "stove",
+      "menciones": 20,
+      "positivas": 20,
+      "negativas": 0,
+      "valor_medio": 0.45
+    },
+    {
+      "id_corto": "P2",
+      "aspecto": "work",
+      "menciones": 13,
+      "positivas": 12,
+      "negativas": 1,
+      "valor_medio": 0.69
+    },
+    {
+      "id_corto": "P2",
+      "aspecto": "cover",
+      "menciones": 11,
+      "positivas": 10,
+      "negativas": 1,
+      "valor_medio": 0.59
+    },
+    {
+      "id_corto": "P3",
+      "aspecto": "filter",
+      "menciones": 70,
+      "positivas": 69,
+      "negativas": 1,
+      "valor_medio": 0.65
+    },
+    {
+      "id_corto": "P3",
+      "aspecto": "price",
+      "menciones": 64,
+      "positivas": 63,
+      "negativas": 1,
+      "valor_medio": 0.76
+    },
+    {
+      "id_corto": "P3",
+      "aspecto": "value",
+      "menciones": 35,
+      "positivas": 35,
+      "negativas": 0,
+      "valor_medio": 0.91
+    },
+    {
+      "id_corto": "P3",
+      "aspecto": "deal",
+      "menciones": 16,
+      "positivas": 16,
+      "negativas": 0,
+      "valor_medio": 0.91
+    },
+    {
+      "id_corto": "P4",
+      "aspecto": "filter",
+      "menciones": 71,
+      "positivas": 51,
+      "negativas": 20,
+      "valor_medio": 0.28
+    },
+    {
+      "id_corto": "P4",
+      "aspecto": "water",
+      "menciones": 29,
+      "positivas": 25,
+      "negativas": 4,
+      "valor_medio": 0.36
+    },
+    {
+      "id_corto": "P4",
+      "aspecto": "price",
+      "menciones": 25,
+      "positivas": 21,
+      "negativas": 4,
+      "valor_medio": 0.47
+    },
+    {
+      "id_corto": "P4",
+      "aspecto": "one",
+      "menciones": 10,
+      "positivas": 6,
+      "negativas": 4,
+      "valor_medio": 0.13
+    },
+    {
+      "id_corto": "P5",
+      "aspecto": "filter",
+      "menciones": 62,
+      "positivas": 48,
+      "negativas": 14,
+      "valor_medio": 0.39
+    },
+    {
+      "id_corto": "P5",
+      "aspecto": "water",
+      "menciones": 44,
+      "positivas": 38,
+      "negativas": 6,
+      "valor_medio": 0.47
+    },
+    {
+      "id_corto": "P5",
+      "aspecto": "price",
+      "menciones": 22,
+      "positivas": 22,
+      "negativas": 0,
+      "valor_medio": 0.68
+    },
+    {
+      "id_corto": "P5",
+      "aspecto": "one",
+      "menciones": 12,
+      "positivas": 12,
+      "negativas": 0,
+      "valor_medio": 0.59
+    },
+    {
+      "id_corto": "P2",
+      "aspecto": "price",
+      "menciones": 4,
+      "positivas": 4,
+      "negativas": 0,
+      "valor_medio": 0.91
+    }
+  ]
+}
