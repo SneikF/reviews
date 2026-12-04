@@ -105,7 +105,7 @@
   #v(1fr)
   #set text(size: 24pt)
   #set par(leading: 0.8em)
-  Las estrellas dicen cuánto le gustó un producto a un cliente, pero no qué le gustó. Y un producto puede tener cientos de reseñas.
+  Las estrellas estiman cuánto le gustó un producto a un cliente, pero no reflejan cómo se sintió. Además un producto puede tener miles de reseñas y no hay modo de filtrar por características o atributos (segregación). 
 
   #v(0.9cm)
   Proponemos dividir el texto en oraciones, encontrar en cada una su #text(fill: azul)[*centro*] y sus #text(fill: verde)[*palabras de opinión*], y darle a cada palabra un valor entre $-1$ y $1$.
@@ -237,13 +237,19 @@
   #set text(size: 19pt)
   Dos listas de *semillas*, palabras de signo conocido: $P$, 20 positivas (_good, great, excellent…_), y $N$, 20 negativas (_bad, terrible, poor…_).
   #v(0.3cm)
-  #grid(columns: (auto, 1fr), column-gutter: 1cm, row-gutter: 0.55cm, align: (right + horizon, left + horizon),
+  // etiqueta | lado izquierdo | = | lado derecho | explicación: los signos = quedan en la misma columna
+  #let expl(cuerpo) = text(size: 15pt, fill: luma(80), cuerpo)
+  #grid(columns: (auto, auto, auto, auto, 1fr), column-gutter: (0.7cm, 0.25em, 0.25em, 0.8cm),
+    row-gutter: 0.6cm, align: (right + horizon, right + horizon, center + horizon, left + horizon, left + horizon),
     text(weight: "bold", fill: azul)[Diferencia],
-    [$D(a) = display(1/abs(P) sum_(s in P) cos(a, s) - 1/abs(N) sum_(s in N) cos(a, s))$ \ #text(size: 15pt, fill: luma(80))[cuánto más se parece $a$ a las positivas que a las negativas]],
+    $D(a)$, $=$, $display(1/abs(P) sum_(s in P) cos(a, s) - 1/abs(N) sum_(s in N) cos(a, s))$,
+    expl[cuánto más se parece $a$ a las positivas que a las negativas],
     text(weight: "bold", fill: azul)[Escala],
-    [$c = display(1/40 sum_(s in P union N) abs(D(s)))$ \ #text(size: 15pt, fill: luma(80))[la misma diferencia calculada para cada semilla: cuánto se separan, en promedio, las propias semillas]],
+    $c$, $=$, $display(1/40 sum_(s in P union N) abs(D(s)))$,
+    expl[la misma diferencia calculada para cada semilla: cuánto se separan, en promedio, las propias semillas],
     text(weight: "bold", fill: azul)[Polaridad],
-    [$p(a) = D(a) / c$ \ #text(size: 15pt, fill: luma(80))[dividir por $c$ hace que una semilla típica valga $plus.minus 1$; el resultado se deja entre $-1$ y $1$]],
+    $p(a)$, $=$, $display(D(a) / c)$,
+    expl[dividir por $c$ hace que una semilla típica valga $plus.minus 1$; el resultado se deja entre $-1$ y $1$],
   )
   #v(0.35cm)
   #align(center)[
@@ -324,15 +330,18 @@
 // =====================================================================
 #diapo[Paso 6: las medidas][
   #v(1fr)
-  #let medida(nombre, formula, nota) = (
+  // etiqueta | lado izquierdo | = | lado derecho | explicación: los signos = quedan en la misma columna
+  #let medida(nombre, izq, der, nota) = (
     text(size: 21pt, weight: "bold", fill: azul)[#nombre],
-    [#text(size: 22pt)[#formula] \ #text(size: 15pt, fill: luma(90))[#nota]],
+    text(size: 22pt, izq), text(size: 22pt, $=$), text(size: 22pt, der),
+    text(size: 15pt, fill: luma(90))[#nota],
   )
-  #grid(columns: (4.2cm, 1fr), column-gutter: 1cm, row-gutter: 0.75cm, align: (left + horizon, left + horizon),
-    ..medida([Opinión], $v_i = max(-1, min(1, (-1)^("neg"_i) dot m_i dot p(a_i)))$, [signo por la negación, factor $m_i$ por la intensidad, polaridad $p(a_i)$; \ $max$ y $min$ dejan el valor entre $-1$ y $1$]),
-    ..medida([Reseña], $S = 1/n sum_(i=1)^n v_i$, [promedio de los valores de sus $n$ opiniones]),
-    ..medida([Producto], $overline(S) = 1/k sum_(j=1)^k S_j$, [promedio de sus $k$ reseñas: cada cliente cuenta una vez]),
-    ..medida([Estrellas], $hat(r) = 3 + 2 overline(S)$, [lleva $-1$, $0$ y $1$ a 1, 3 y 5 estrellas]),
+  #grid(columns: (auto, auto, auto, auto, 1fr), column-gutter: (0.8cm, 0.25em, 0.25em, 0.8cm),
+    row-gutter: 0.75cm, align: (left + horizon, right + horizon, center + horizon, left + horizon, left + horizon),
+    ..medida([Opinión], $v_i$, $max(-1, min(1, (-1)^("neg"_i) dot m_i dot p(a_i)))$, [signo por la negación, factor $m_i$ por la intensidad, polaridad $p(a_i)$; $max$ y $min$ dejan el valor entre $-1$ y $1$]),
+    ..medida([Reseña], $S$, $1/n sum_(i=1)^n v_i$, [promedio de los valores de sus $n$ opiniones]),
+    ..medida([Producto], $overline(S)$, $1/k sum_(j=1)^k S_j$, [promedio de sus $k$ reseñas: cada cliente cuenta una vez]),
+    ..medida([Estrellas], $hat(r)$, $3 + 2 overline(S)$, [lleva $-1$, $0$ y $1$ a 1, 3 y 5 estrellas]),
   )
   #v(1fr)
 ]
@@ -371,17 +380,15 @@
 ]
 // =====================================================================
 #diapo[Resultados: comparación con las estrellas][
-  #v(0.3cm)
+  #v(1fr)
   #grid(columns: (1fr, 1fr, 1fr, 1fr), column-gutter: 0.5cm,
     cifra[81 %][reseñas con al menos una opinión],
     cifra[0,54][correlación entre $S$ y las estrellas],
     cifra(color: verde)[96 %][reseñas de 4–5 estrellas con $S > 0$],
     cifra(color: rojo)[47 %][reseñas de 1–2 estrellas con $S < 0$],
   )
-  #v(0.6cm)
-  #align(center, text(size: 20pt)[La puntuación crece con las estrellas: la medida ordena bien las reseñas.])
-  #v(0.4cm)
-  #nota[Muchas quejas son hechos y no adjetivos (_it stopped working_, _it didn't fit_); por eso las reseñas negativas se reconocen peor.]
+  
+  #v(1fr)
 ]
 
 // =====================================================================
